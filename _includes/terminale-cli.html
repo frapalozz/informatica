@@ -1,0 +1,48 @@
+{%- comment -%}
+  Come usare il sito dal terminale del PC (servito dal Worker in cloudflare/worker.js).
+  Stesso stile del terminale segreto (assets/css/terminale.css). CSS qui sotto: non serve ricompilare Tailwind.
+{%- endcomment -%}
+<style>
+  .cli { width: 100%; max-width: 56rem; margin-top: 2.5rem; border-radius: .6rem; overflow: hidden; border: 1px solid #2a2a2a; background: #050805; box-shadow: 0 10px 30px rgba(0,0,0,.35); text-align: left; }
+  .cli-barra { display: flex; align-items: center; gap: .45rem; padding: .55rem .8rem; background: #1c1c1c; border-bottom: 1px solid #2a2a2a; }
+  .cli-barra i { width: .75rem; height: .75rem; border-radius: 50%; display: inline-block; }
+  .cli-barra span { flex: 1; text-align: center; color: #a1a1aa; font-family: "Montserrat", sans-serif; font-size: .8rem; font-weight: 600; margin-right: 2.6rem; }
+  .cli-schermo { position: relative; padding: 1rem 1.2rem 1.2rem; color: #39ff6a; font-family: "VT323", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.3rem; line-height: 1.3; text-shadow: 0 0 6px rgba(57,255,106,.45); }
+  .cli-schermo::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); }
+  .cli-schermo p { margin: 0; overflow-wrap: anywhere; }
+  .cli-nota { color: #6b8f73; text-shadow: none; }
+  .cli-prompt { color: #b6ffc8; }
+  .cli-riga { display: flex; align-items: flex-start; gap: .6rem; margin-bottom: .7rem !important; }
+  .cli-riga code { flex: 1; min-width: 0; font: inherit; user-select: all; }
+  .cli-riga button { position: relative; z-index: 1; flex-shrink: 0; margin-top: .15rem; color: #6b8f73; cursor: pointer; }
+  .cli-riga button:hover { color: #39ff6a; }
+  .cli-dir { color: #6bc5ff; text-shadow: 0 0 6px rgba(107,197,255,.45); }
+  .cli-cursore { display: inline-block; width: .55em; height: 1em; vertical-align: -.12em; background: #39ff6a; animation: cli-lampeggia 1s steps(1) infinite; }
+  @keyframes cli-lampeggia { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cli-cursore { animation: none; } }
+</style>
+<section id="terminale-pc" class="cli" aria-labelledby="terminale-pc-titolo">
+  <div class="cli-barra">
+    <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+    <span id="terminale-pc-titolo">Usa il sito dal terminale</span>
+  </div>
+  <div class="cli-schermo">
+    <p class="cli-nota"># Corsi, materie e link anche senza browser. Copia un comando nel terminale del tuo PC.</p>
+    <p class="cli-nota" style="margin-top:.7rem"># macOS, Linux e Git Bash</p>
+    <p class="cli-riga"><span class="cli-prompt">$</span><code>bash &lt;(curl -s informatica.palozz.com/terminale)</code><button type="button" data-copia aria-label="Copia il comando">{% include copia.svg %}</button></p>
+    <p class="cli-nota"># Windows (PowerShell)</p>
+    <p class="cli-riga"><span class="cli-prompt">PS&gt;</span><code>irm informatica.palozz.com/terminale.ps1 | iex</code><button type="button" data-copia aria-label="Copia il comando">{% include copia.svg %}</button></p>
+    <p class="cli-nota"># Dentro: <span class="cli-dir">ls</span> per guardare, <span class="cli-dir">cd informatica</span> per entrare, <span class="cli-dir">open</span> per aprire un link, <span class="cli-dir">help</span> per tutto il resto, <span class="cli-dir">exit</span> per uscire.</p>
+    <p class="cli-nota"># Solo un'occhiata? <span class="cli-dir">curl informatica.palozz.com</span></p>
+    <p style="margin-top:.7rem"><span class="cli-prompt">studente@unicam:~$</span> <span class="cli-cursore"></span></p>
+  </div>
+</section>
+<script>
+  document.querySelectorAll("#terminale-pc [data-copia]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var testo = b.parentNode.querySelector("code").textContent;
+      var fatto = function () { b.setAttribute("aria-label", "Copiato"); b.style.color = "#39ff6a"; setTimeout(function () { b.style.color = ""; b.setAttribute("aria-label", "Copia il comando"); }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(testo).then(fatto, function () {});
+    });
+  });
+</script>

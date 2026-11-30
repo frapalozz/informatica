@@ -87,6 +87,12 @@ faq:
       - label: "Extra di Informatica"
         url: "/informatica/extra/"
 
+  - domande: ["terminale", "curl", "powershell", "riga di comando", "linea di comando", "bash"]
+    risposta: "Il sito si usa anche dal terminale del PC. Su macOS, Linux e Git Bash: bash <(curl -s informatica.palozz.com/terminale). Su Windows, da PowerShell: irm informatica.palozz.com/terminale.ps1 | iex"
+    link:
+      - label: "Come funziona"
+        url: "/#terminale-pc"
+
   - domande: ["cosa sai fare", "come funzioni", "aiuto", "help", "chi sei"]
     risposta: "Sono Bit, il gatto del sito. Chiedimi una materia e cosa ti serve, per esempio «prove di algoritmi» o «registrazioni SO», e ti porto dove trovarlo."
 

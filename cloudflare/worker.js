@@ -8,6 +8,7 @@
 //       curl informatica.palozz.com/informatica/2anno   → materie dell'anno (stessi indirizzi del sito)
 //       curl informatica.palozz.com/informatica/Basi_di_Dati → risorse della materia
 //       bash <(curl -s informatica.palozz.com/terminale) → terminale interattivo (lo script chiama /_t)
+//       irm informatica.palozz.com/terminale.ps1 | iex   → lo stesso da PowerShell (Windows)
 //  2. La battaglia tra cani e gatti per chi arriva dai siti nella variabile d'ambiente SITI
 //     (separati da virgola), anche quando nascondono la provenienza (rel=noreferrer).
 // Tutto il resto passa a GitHub Pages senza modifiche.
@@ -98,6 +99,7 @@ function benvenuto(db, c) {
     `  ${c.verde}curl informatica.palozz.com/informatica/2anno${c.reset}         ${c.grigio}le materie di un anno${c.reset}`,
     `  ${c.verde}curl informatica.palozz.com/informatica/Basi_di_Dati${c.reset}  ${c.grigio}le risorse di una materia${c.reset}`,
     `  ${c.verde}bash <(curl -s informatica.palozz.com/terminale)${c.reset}     ${c.grigio}il terminale interattivo${c.reset}`,
+    `  ${c.verde}irm informatica.palozz.com/terminale.ps1 | iex${c.reset}       ${c.grigio}lo stesso, da PowerShell (Windows)${c.reset}`,
     "",
   ].join("\n");
 }
@@ -254,6 +256,55 @@ done
 echo "Ciao! Torna quando vuoi: bash <(curl -s informatica.palozz.com/terminale)"
 `;
 
+// Lo stesso terminale per PowerShell (Windows): irm informatica.palozz.com/terminale.ps1 | iex
+// Niente backtick qui dentro (in PowerShell sono il carattere di escape): a capo con [char]10, ritorno con [char]13.
+const SCRIPT_PS = `# Terminale di informatica.palozz.com - esegui con: irm informatica.palozz.com/terminale.ps1 | iex
+# Ogni comando viene mandato al sito; qui si stampa la risposta. Niente altro.
+try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
+$H = '${HOST}'
+$global:cwd = '/'
+$colori = $Host.UI.SupportsVirtualTerminal -and -not $env:NO_COLOR
+$nc = if ($colori) { '' } else { '&nocolor=1' }
+$E = [char]27
+function Chiedi([string]$cmd) {
+  $u = "$H/_t?x=1$nc&cwd=" + [uri]::EscapeDataString($cwd) + "&cmd=" + [uri]::EscapeDataString($cmd)
+  try { [string](Invoke-RestMethod -Uri $u -UserAgent 'PowerShell-terminale') } catch { 'Il sito non risponde: ' + $_.Exception.Message }
+}
+function Studia {
+  for ($i = 1; $i -le 20; $i++) {
+    Write-Host -NoNewline ([string][char]13 + 'Studio in corso [' + ('#' * $i).PadRight(20) + '] ' + ($i * 5) + '%')
+    Start-Sleep -Milliseconds 80
+  }
+  Write-Host ''
+  Write-Host 'Fatto! Hai studiato 0.3 CFU. Ora vai davvero a studiare.'
+}
+function Mostra([string]$testo) {
+  $lento = $false
+  foreach ($r in ($testo.TrimEnd() -split '\\r?\\n')) {
+    if ($r.StartsWith('@cwd ')) { $global:cwd = $r.Substring(5) }
+    elseif ($r.StartsWith('@open ')) { $url = $r.Substring(6); Write-Host ('Apro ' + $url); Start-Process $url }
+    elseif ($r -eq '@studia') { Studia }
+    elseif ($r -eq '@lento') { $lento = $true }
+    else { Write-Host $r; if ($lento) { Start-Sleep -Milliseconds 70 } }
+  }
+}
+Mostra (Chiedi '@benvenuto')
+Write-Host 'Scrivi help per i comandi, exit per uscire.'
+while ($true) {
+  $p = '~' + $cwd.TrimEnd('/')
+  if ($colori) { Write-Host -NoNewline ($E + '[92mstudente@unicam' + $E + '[0m:' + $E + '[94m' + $p + $E + '[0m$ ') }
+  else { Write-Host -NoNewline ('studente@unicam:' + $p + '$ ') }
+  $riga = [Console]::ReadLine()
+  if ($null -eq $riga) { break }
+  $riga = $riga.Trim()
+  if ($riga -match '^(exit|quit|logout)$') { break }
+  if ($riga -match '^(clear|cls)$') { Clear-Host; continue }
+  if ($riga -eq '') { continue }
+  Mostra (Chiedi $riga)
+}
+Write-Host 'Ciao! Torna quando vuoi: irm informatica.palozz.com/terminale.ps1 | iex'
+`;
+
 function testo(body, status = 200) {
   return new Response(body.endsWith("\n") ? body : body + "\n", {
     status,
@@ -266,6 +317,7 @@ async function terminale(request, url) {
   if (url.pathname === "/terminale" || url.pathname === "/terminale/" || url.pathname === "/terminale.sh") {
     return testo(SCRIPT);
   }
+  if (url.pathname === "/terminale.ps1") return testo(SCRIPT_PS);
   let db;
   try { db = await dati(url.origin); } catch (e) { return testo("Il sito non risponde, riprova tra poco.", 503); }
   if (url.pathname === "/_t") {
@@ -304,7 +356,7 @@ function battaglia(request, url, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if ((request.method === "GET" || request.method === "HEAD") && (eTerminale(request.headers) || url.pathname === "/_t")) {
+    if ((request.method === "GET" || request.method === "HEAD") && (eTerminale(request.headers) || url.pathname === "/_t" || url.pathname === "/terminale.ps1")) {
       const t = await terminale(request, url);
       if (t) return t;
       return fetch(request);
