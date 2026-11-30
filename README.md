@@ -21,11 +21,12 @@ La home permette di scegliere il corso (**Informatica** o **Computer Science**).
 9. [Il form "Aggiungi risorsa" (per i visitatori)](#il-form-aggiungi-risorsa-per-i-visitatori)
 10. [Configurazione del sito](#configurazione-del-sito)
 11. [Bit, l'assistente del sito](#bit-lassistente-del-sito)
-12. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
-13. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
-14. [Vecchi URL e redirect](#vecchi-url-e-redirect)
-15. [Risoluzione dei problemi](#risoluzione-dei-problemi)
-16. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
+12. [Il terminale](#il-terminale)
+13. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
+14. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
+15. [Vecchi URL e redirect](#vecchi-url-e-redirect)
+16. [Risoluzione dei problemi](#risoluzione-dei-problemi)
+17. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
 
 ---
 
@@ -377,6 +378,89 @@ Dal 15 ottobre al 1° novembre è un gatto nero con il cappello da strega e si s
 I punti a cui Bit può portare nella pagina di una materia sono marcati con `data-bit-voce` (`materiale`, `registrazioni`, `prove`, `webex`); i testi su cui cammina, oltre ai titoli, con `data-bit-perch`.
 
 ---
+
+## Il terminale
+
+Il sito ha due terminali con gli stessi comandi di base: uno **nel browser** (un easter egg) e uno **dal terminale del PC**, servito dal Worker di Cloudflare (`cloudflare/worker.js`, vedi `cloudflare/README.md`).
+
+**Come si apre**
+
+| Dove | Come |
+|---|---|
+| Browser | Codice Konami su qualsiasi pagina: ↑ ↑ ↓ ↓ ← → ← → B A |
+| Browser | `#terminale` in fondo all'indirizzo (es. `https://informatica.palozz.com/#terminale`) |
+| Browser | La pagina [`/terminale/`](https://informatica.palozz.com/terminale/), che apre direttamente la chat |
+| PC (macOS, Linux, Git Bash) | `bash <(curl -s informatica.palozz.com/terminale)` |
+| PC (Windows, PowerShell) | `irm informatica.palozz.com/terminale.ps1 \| iex` |
+
+Si esce con `exit` (nel browser anche con Esc). Il riquadro "Usa il sito dal terminale" in home (`_includes/terminale-cli.html`) mostra i due comandi per il PC.
+
+**Senza terminale interattivo** (una sola richiesta con `curl`, `wget`, HTTPie o PowerShell)
+
+| Comando | Cosa mostra |
+|---|---|
+| `curl informatica.palozz.com` | Benvenuto, corsi e comandi |
+| `curl informatica.palozz.com/informatica` | Gli anni di un corso |
+| `curl informatica.palozz.com/informatica/2anno` | Le materie di un anno (stessi indirizzi del sito) |
+| `curl informatica.palozz.com/informatica/Basi_di_Dati` | Le risorse di una materia |
+| `?nocolor` in fondo all'indirizzo | Lo stesso testo senza colori |
+
+Nel terminale interattivo dal PC, `NO_COLOR=1` (bash) o una console senza colori (PowerShell) li toglie.
+
+**Comandi**
+
+Il "file system" è finto ma segue il sito: `/` contiene i corsi, ogni corso gli anni (`1anno`, `2anno`, …, `extra`), ogni anno le materie.
+
+| Comando | Cosa fa | Dove |
+|---|---|---|
+| `help`, `man`, `?` | Elenco dei comandi | Entrambi |
+| `ls [cartella]` (anche `ll`, `dir`) | Elenca corsi, anni o materie | Entrambi |
+| `cd <cartella>` | Entra in un corso o in un anno (`cd ..`, `cd /`, `cd ~` funzionano) | Entrambi |
+| `cat <materia>` (anche `less`, `more`) | Mostra le risorse di una materia | Entrambi |
+| `open [cartella o materia]` (anche `xdg-open`) | Apre la pagina nel browser (dal PC anche `start`) | Entrambi |
+| `pwd` | Cartella corrente | Entrambi |
+| `whoami` | Chi sei (più o meno) | Entrambi |
+| `date` | Data e ora, con un promemoria sugli esami | Entrambi |
+| `echo <testo>` | Ripete il testo | Entrambi |
+| `clear`, `cls` | Pulisce lo schermo | Entrambi |
+| `history` | Comandi scritti finora (↑ e ↓ per scorrerli) | Browser e bash (in PowerShell bastano ↑ e ↓) |
+| `neofetch` | "Informazioni sul sistema", con Bit in ASCII | Entrambi |
+| `studia` | Barra di avanzamento dello studio | Entrambi |
+| `exit`, `quit`, `logout` | Esce (nel browser anche `:q`, `:wq`) | Entrambi |
+| `chat` (anche `talk`, `irc`) | Entra nella chat con chi è sul sito | Browser |
+| `who` (anche `w`, `users`) | Chi è online adesso | Browser |
+
+Dal PC, `chat` e `who` rispondono con il link alla chat nel browser: la chat è peer-to-peer (WebRTC) e funziona solo lì.
+
+**Comandi nascosti**
+
+| Comando | Cosa succede |
+|---|---|
+| `sudo <comando>` | Non sei nel file sudoers. `sudo passa-esame` → "prova con `studia`"; `sudo make me a sandwich` funziona |
+| `rm -rf /` (o `~`, `*`, anche con `sudo`) | Nel browser il sito crolla e Bit lo ripristina; dal PC i file vengono "rimossi" uno a uno |
+| `rm <altro>` | Gli appunti degli altri non si cancellano |
+| `vim`, `vi`, `nano` | Nessuno è mai uscito vivo |
+| `emacs` | Bel sistema operativo |
+| `:q`, `:wq` | Sei uscito da vim (dal PC); chiude il terminale (nel browser) |
+| `ping` | Più veloce di Moodle |
+| `make`, `make love` | Nessun Makefile / nessuna regola per creare 'love' |
+| `git <qualcosa>`, `git push` | Su main, di venerdì |
+| `42` | La risposta |
+| `bit`, `miao`, `meow` | Miao! |
+| `bau`, `buddy` | Bau! |
+| `dada` | Il Dada è aperto il giovedì |
+
+**Comandi della chat** (nel browser, dopo `chat`)
+
+| Comando | Cosa fa |
+|---|---|
+| testo normale | Manda il messaggio a chi è nel sito (chi non ha il terminale aperto lo vede come versi di cani e gatti) |
+| `/who`, `/w` | Chi è online |
+| `/nick <nome>` | Cambia nome (3-20 caratteri tra lettere, numeri, `-` e `_`) |
+| `/mute <nome>`, `/unmute <nome>` | Nasconde o rimostra i messaggi di qualcuno |
+| `/clear` | Pulisce lo schermo |
+| `/help` | Elenco dei comandi della chat |
+| `/esci` (anche `/exit`, `/quit`, `/q`) | Esce dalla chat e torna al terminale |
 
 ## Stile e CSS (Tailwind)
 
