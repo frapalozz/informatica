@@ -22,7 +22,8 @@ Sito statico per gli studenti UNICAM (https://informatica.palozz.com) che raccog
 | `prove/*.md` | Pagine "Prove passate" (layout `prove`) |
 | `assets/prove/<materia>/` | PDF e immagini delle prove passate |
 | `_layouts/` | `default`, `home`, `anno`, `materia`, `prove` |
-| `_includes/` | Componenti (card, cardgrid, hero, navbar, footer…) |
+| `_includes/` | Componenti (card, cardgrid, hero, navbar, footer…); `terminale-cli.html` è il riquadro in home su come usare il sito dal terminale |
+| `cloudflare/` | Worker davanti al sito: sito da terminale (`curl`, `bash <(curl …)`, `irm … \| iex`) e battaglia; vedi `cloudflare/README.md` |
 | `assets/js/` | `main.js` (ricerca, "aggiornato X giorni fa", popup), `assistente.js` (Bit, l'assistente), `live-users.js`, `snow.js`, `invader.js` (easter egg), `terminale.js` (easter egg: codice Konami; pagina `/terminale/`), `chat.js` + `moderazione.js` (chat peer-to-peer nel terminale), `donation.js` |
 | `tailwind/input.css`, `tailwind.config.js` | Sorgenti del CSS |
 
