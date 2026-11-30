@@ -227,6 +227,7 @@ function comando(db, cwd, linea, c) {
 const SCRIPT = `#!/usr/bin/env bash
 # Terminale di informatica.palozz.com — esegui con: bash <(curl -s informatica.palozz.com/terminale)
 # Ogni comando viene mandato al sito con curl; qui si stampa la risposta. Niente altro.
+export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL="*"  # Git Bash (Windows): non trasformare /percorsi in C:/...
 H="${HOST}"; CWD="/"; C=""; [ -n "$NO_COLOR" ] && C="&nocolor=1"
 command -v curl >/dev/null || { echo "Serve curl."; exit 1; }
 chiedi() { curl -s -G "$H/_t?x=1$C" --data-urlencode "cwd=$CWD" --data-urlencode "cmd=$1"; }
@@ -268,7 +269,10 @@ async function terminale(request, url) {
   let db;
   try { db = await dati(url.origin); } catch (e) { return testo("Il sito non risponde, riprova tra poco.", 503); }
   if (url.pathname === "/_t") {
-    const cwd = (url.searchParams.get("cwd") || "/").split("/").filter(Boolean);
+    let cwd = (url.searchParams.get("cwd") || "/").split("/").filter(Boolean);
+    // Git Bash su Windows può trasformare /informatica in C:/Program Files/Git/informatica: riparte dal corso.
+    const i = cwd.findIndex((x) => db.corsi[x]);
+    cwd = i >= 0 ? cwd.slice(i) : [];
     return testo(comando(db, nodo(db, cwd) ? cwd : [], (url.searchParams.get("cmd") || "").slice(0, 300), c));
   }
   let path = url.pathname;
