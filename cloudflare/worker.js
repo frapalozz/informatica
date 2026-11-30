@@ -143,7 +143,6 @@ function scheda(db, m, c) {
 // Risposta: righe normali da stampare, più righe di controllo che lo script interpreta:
 //   @cwd /percorso   nuova cartella        @open URL   apri nel browser
 //   @studia          barra di avanzamento  @lento      le righe seguenti escono piano
-//   @pausa MS        aspetta MS millisecondi                @su N       torna su di N righe (animazioni di Bit)
 const HELP = (c) => [
   `${c.grassetto}Comandi${c.reset}`,
   "  ls [cartella]      elenca corsi, anni o materie",
@@ -153,7 +152,6 @@ const HELP = (c) => [
   "  pwd · whoami · date · echo · clear · history",
   "  neofetch           info sul sistema",
   "  studia             fa quello che dice",
-  "  bit                guarda cosa combina Bit",
   "  exit               esci",
   `${c.grigio}E qualche comando nascosto. Sei tu l'informatico.${c.reset}`,
 ].join("\n");
@@ -166,7 +164,7 @@ function comando(db, cwd, linea, c) {
   const mostra = (p) => "~" + (p.length ? "/" + p.join("/") : "");
   switch (cmd) {
     case "": return "";
-    case "@benvenuto": return benvenuto(db, c) + "\n" + bit(c, "passeggia");
+    case "@benvenuto": return benvenuto(db, c);
     case "help": case "man": case "?": return HELP(c);
     case "ls": case "ll": case "dir": {
       const arg = args.find((a) => !a.startsWith("-"));
@@ -220,63 +218,11 @@ function comando(db, cwd, linea, c) {
     case "make": return resto === "love" ? "make: *** Nessuna regola per creare 'love'. Prova con 'pizza'." : "make: *** Nessun Makefile. Come il tuo piano di studio.";
     case "git": return args[0] === "push" ? "Fatto. Su main. Di venerdì. Buona fortuna." : `git: '${args[0] || ""}' non è un comando git. Neanche tu sai cosa stai facendo, vero?`;
     case "42": return "La risposta. Ma qual era la domanda?";
-    case "bit": case "meow": case "miao": return bit(c, args[0]);
+    case "bit": case "meow": case "miao": return "Miao! (Bit approva)";
     case "bau": case "buddy": return "Bau! (Buddy approva)";
     case "dada": return "Il Dada è aperto il giovedì. Il terminale tutti i giorni. Scegli con saggezza.";
     default: return errore(`${cmd}: comando non trovato. Prova \`help\`.`);
   }
-}
-
-// ── Bit nel terminale: scene animate, senza parole ─────────────────────────────
-// Ogni fotogramma ha 5 righe (la prima è l'aria sopra la testa, per z e !) e una colonna x.
-// Si disegna, si aspetta (@pausa), si torna su (@su 5) e si ridisegna sopra. Senza colori: solo l'ultimo fotogramma.
-const passo = (x, i, occhi = "o.o", sopra = "", palla = 0) => {
-  const zampe = i % 2 ? "    | |   | |" : "    / /   \\ \\";
-  return { x, ms: 110, r: [sopra, "         /\\_/\\", `  ${i % 2 ? "/" : "\\"}_____( ${occhi} )`, "   (_________/", palla ? zampe.padEnd(palla - x) + "o" : zampe] };
-};
-const seduto = (x, ms, occhi = "o.o", coda = "~", sopra = "", accanto = "") => ({ x, ms, r: [sopra, "   /\\_/\\", `  ( ${occhi} )`, "   > ^ <", `  (_____)${coda}${accanto}`] });
-
-const SCENE = {
-  passeggia() {
-    const s = [];
-    for (let x = 0, i = 0; x <= 30; x += 2, i++) s.push(passo(x, i));
-    s.push(seduto(36, 700), seduto(36, 150, "-.-"), seduto(36, 900), seduto(36, 0, "o.o", "/"));
-    return s;
-  },
-  nanna() {
-    const s = [seduto(4, 500), seduto(4, 250, "-.-"), seduto(4, 400), seduto(4, 600, "-.-"), seduto(4, 500, "-_-")];
-    for (let k = 0; k < 3; k++) s.push(seduto(4, 450, "-_-", "~", "         z"), seduto(4, 450, "-_-", "~", "          Z"), seduto(4, 450, "-_-", "~", "           z"));
-    s.push(seduto(4, 0, "-_-", "~", "         z Z"));
-    return s;
-  },
-  gioca() {
-    const s = [];
-    let palla = 24, x = 0;
-    for (let i = 0; x <= 30; x += 2, i++) {
-      if (palla - x <= 16) palla += 5;
-      s.push(passo(x, i, i < 3 ? "O.O" : "o.o", i < 3 ? "            !" : "", palla));
-    }
-    s.push(seduto(x + 6, 300, "O.O", "~", "     !", "  o"), seduto(x + 6, 0, "^.^", "~", "", " o"));
-    return s;
-  },
-  fusa() {
-    const s = [];
-    for (let k = 0; k < 4; k++) s.push(seduto(4, 350, "^.^", "~", k % 2 ? "      <3" : ""), seduto(4, 350, "^.^", "/", k % 2 ? "" : "     <3"));
-    s.push(seduto(4, 0, "^.^"));
-    return s;
-  },
-};
-
-function bit(c, nome) {
-  const nomi = Object.keys(SCENE);
-  const scena = SCENE[nomi.includes(nome) ? nome : nomi[Math.floor(Math.random() * nomi.length)]]();
-  if (!c.reset) { const f = scena[scena.length - 1]; return f.r.map((r) => " ".repeat(f.x) + r).join("\n"); }
-  const out = [];
-  scena.forEach((f, i) => {
-    for (const r of f.r) out.push(" ".repeat(f.x) + c.arancio + r + c.reset + "\x1b[K");
-    if (i < scena.length - 1) out.push("@pausa " + f.ms, "@su " + f.r.length);
-  });
-  return out.join("\n");
 }
 
 // Lo script bash del terminale interattivo (bash <(curl -s informatica.palozz.com/terminale)).
@@ -290,27 +236,22 @@ chiedi() { curl -s -G "$H/_t?x=1$C" --data-urlencode "cwd=$CWD" --data-urlencode
 apri() { if command -v xdg-open >/dev/null; then xdg-open "$1" >/dev/null 2>&1; elif command -v open >/dev/null; then open "$1"; else echo "Apri: $1"; fi; }
 studia() { local i b; for i in $(seq 1 20); do b=$(printf '%*s' "$i" '' | tr ' ' '#'); printf '\\rStudio in corso [%-20s] %3d%%' "$b" $((i*5)); sleep 0.08; done; printf '\\nFatto! Hai studiato 0.3 CFU. Ora vai davvero a studiare.\\n'; }
 HISTFILE=/dev/null; set -o history 2>/dev/null
-mostra() {
-  local r lento=0 ms
+chiedi "@benvenuto"; echo "Scrivi help per i comandi, exit per uscire."
+while true; do
+  if [ -n "$C" ]; then P="studente@unicam:~\${CWD%/}\\$ "; else P=$'\\001\\e[92m\\002studente@unicam\\001\\e[0m\\002:\\001\\e[94m\\002~'"\${CWD%/}"$'\\001\\e[0m\\002$ '; fi
+  IFS= read -r -e -p "$P" riga || { echo; break; }
+  history -s "$riga" 2>/dev/null
+  case "$riga" in exit|quit|logout) break ;; clear|cls) clear; continue ;; history) history; continue ;; "") continue ;; esac
+  lento=0
   while IFS= read -r r || [ -n "$r" ]; do
     case "$r" in
       "@cwd "*) CWD="\${r#@cwd }" ;;
       "@open "*) echo "Apro \${r#@open } …"; apri "\${r#@open }" ;;
       "@studia") studia ;;
       "@lento") lento=1 ;;
-      "@pausa "*) ms=\${r#@pausa }; sleep "$((ms / 1000)).$(printf '%03d' $((ms % 1000)))" ;;
-      "@su "*) printf '\\033[%sA\\r' "\${r#@su }" ;;
       *) echo "$r"; [ $lento = 1 ] && sleep 0.07 ;;
     esac
-  done < <(chiedi "$1")
-}
-mostra "@benvenuto"; echo "Scrivi help per i comandi, exit per uscire."
-while true; do
-  if [ -n "$C" ]; then P="studente@unicam:~\${CWD%/}\\$ "; else P=$'\\001\\e[92m\\002studente@unicam\\001\\e[0m\\002:\\001\\e[94m\\002~'"\${CWD%/}"$'\\001\\e[0m\\002$ '; fi
-  IFS= read -r -e -p "$P" riga || { echo; break; }
-  history -s "$riga" 2>/dev/null
-  case "$riga" in exit|quit|logout) break ;; clear|cls) clear; continue ;; history) history; continue ;; "") continue ;; esac
-  mostra "$riga"
+  done < <(chiedi "$riga")
 done
 echo "Ciao! Torna quando vuoi: bash <(curl -s informatica.palozz.com/terminale)"
 `;
@@ -344,8 +285,6 @@ function Mostra([string]$testo) {
     elseif ($r.StartsWith('@open ')) { $url = $r.Substring(6); Write-Host ('Apro ' + $url); Start-Process $url }
     elseif ($r -eq '@studia') { Studia }
     elseif ($r -eq '@lento') { $lento = $true }
-    elseif ($r.StartsWith('@pausa ')) { Start-Sleep -Milliseconds ([int]$r.Substring(7)) }
-    elseif ($r.StartsWith('@su ')) { Write-Host -NoNewline ($E + '[' + $r.Substring(4) + 'A' + [char]13) }
     else { Write-Host $r; if ($lento) { Start-Sleep -Milliseconds 70 } }
   }
 }
@@ -386,11 +325,7 @@ async function terminale(request, url) {
     // Git Bash su Windows può trasformare /informatica in C:/Program Files/Git/informatica: riparte dal corso.
     const i = cwd.findIndex((x) => db.corsi[x]);
     cwd = i >= 0 ? cwd.slice(i) : [];
-    const cmd = (url.searchParams.get("cmd") || "").slice(0, 300);
-    let out = comando(db, nodo(db, cwd) ? cwd : [], cmd, c);
-    // Ogni tanto Bit passa di lì da solo (solo a colori, e non sopra animazioni o aperture).
-    if (c === C && cmd.trim() && cmd[0] !== "@" && !/^bit|^mi?ao|^meow/i.test(cmd.trim()) && !/^@(lento|studia|open|su)/m.test(out) && Math.random() < 0.1) out += "\n" + bit(c);
-    return testo(out);
+    return testo(comando(db, nodo(db, cwd) ? cwd : [], (url.searchParams.get("cmd") || "").slice(0, 300), c));
   }
   let path = url.pathname;
   try { path = decodeURIComponent(path); } catch { /* indirizzo strano: lo lascio com'è */ }

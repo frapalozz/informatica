@@ -10,7 +10,6 @@
   - `curl informatica.palozz.com/informatica/Basi_di_Dati`: le risorse di una materia
   - `bash <(curl -s informatica.palozz.com/terminale)`: il terminale interattivo (`ls`, `cd`, `cat`, `open`, `neofetch`, `studia`…). Lo script manda ogni comando a `/_t` e stampa la risposta.
   - `irm informatica.palozz.com/terminale.ps1 | iex`: lo stesso terminale da PowerShell (Windows), senza Git Bash.
-  - Bit vive nel terminale senza parlare: entra camminando all'avvio, `bit` (o `bit passeggia|gioca|nanna|fusa`) fa partire una scena, e ogni tanto passa da solo. Le animazioni usano le righe di controllo `@pausa MS` e `@su N`.
   - `?nocolor` (o `NO_COLOR=1` per lo script) toglie i colori.
   - I dati vengono da `assistente.json`, quindi materie e link si aggiornano da soli.
   - Gli altri file (PDF delle prove, immagini, CSS) passano al sito normale anche con curl.
