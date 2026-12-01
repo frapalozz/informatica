@@ -698,8 +698,8 @@
       "<g>" + rects(SANTA_DOG, 6, 1) + "</g></svg>";
   }
 
-  // Lo sprite del gatto serve anche alla battaglia tra cani e gatti (assets/js/battaglia.js).
-  window.BitSprite = { svg: spriteSvg };
+  // Lo sprite del gatto (e il cappello di Natale del cane) servono anche alla battaglia (assets/js/battaglia.js).
+  window.BitSprite = { svg: spriteSvg, santaDog: santaDog };
   try { document.dispatchEvent(new Event("bit-sprite")); } catch (e) { /* niente */ }
 
   // ── DOM ────────────────────────────────────────────────────
