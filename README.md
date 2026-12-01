@@ -361,7 +361,7 @@ Tra le battute automatiche, e più spesso di ciascuna di loro (circa una volta s
 
 Dal 15 ottobre al 1° novembre è un gatto nero con il cappello da strega e si sposta volando sulla scopa. Per provarlo: `?gatto=strega` in fondo all'indirizzo.
 
-Dal 1° al 26 dicembre il gatto e il cane hanno il **cappello di Natale**, e anche il Bit in ASCII dei due terminali (nel browser e dal PC). Per provarlo: `?gatto=natale`.
+Dal 1° al 26 dicembre il gatto e il cane hanno il **cappello di Natale** (rosso, bordo bianco, punta che cade all'indietro con il pon pon). Per provarlo: `?gatto=natale`.
 
 **Cosa modificare, senza toccare codice**
 

@@ -110,9 +110,6 @@
     "  /|   |\\     Scrivi `help` per i comandi.",
     " (_|   |_)    Esc o `exit` per uscire."
   ].join("\n");
-  // Dal 1° al 26 dicembre Bit ha il cappello di Natale (come la mascotte del sito).
-  var oggi = new Date();
-  var NATALE = oggi.getMonth() === 11 && oggi.getDate() <= 26 ? "   .-~~~-.__o\n  (_______)\n" : "";
 
   function openTerminal() {
     if (open) return;
@@ -135,7 +132,7 @@
     promptEl = box.querySelector(".terminale-prompt");
     box.addEventListener("click", function () { if (!window.getSelection().toString()) input.focus(); });
     input.addEventListener("keydown", onKey);
-    print(NATALE + BIT, "terminale-bit");
+    print(BIT, "terminale-bit");
     input.disabled = true;
     loadData().then(function () {
       cwd = startDir();
@@ -310,7 +307,7 @@
 
   function neofetch() {
     var nMat = db.materie.length, nCorsi = Object.keys(db.corsi).length;
-    var art = (NATALE + BIT).split("\n").slice(0, NATALE ? 7 : 5).map(function (l) { return (l + "              ").slice(0, 14); });
+    var art = BIT.split("\n").slice(0, 5).map(function (l) { return l.slice(0, 14); });
     var info = [
       "studente@unicam",
       "---------------",

@@ -62,6 +62,7 @@
 
 .bit-sprite {
   display: block;
+  overflow: visible; /* il cappello di Natale sporge sopra la testa */
 }
 
 .bit-sprite rect {

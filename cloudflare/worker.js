@@ -80,14 +80,7 @@ function daIndirizzo(db, path) {
 
 // ── Testi ─────────────────────────────────────────────────────────────
 const ART = ["   /\\_/\\     ", "  ( o.o )    ", "   > ^ <     ", "  /|   |\\    ", " (_|   |_)   "];
-// Dal 1° al 26 dicembre (ora italiana) Bit ha il cappello di Natale, come la mascotte del sito.
-const CAPPELLO = ["   .-~~~-.__o", "  (_______)  "];
-function natale() {
-  const [m, g] = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }).split("-").slice(1).map(Number);
-  return m === 12 && g <= 26;
-}
-const cappello = (c) => (natale() ? CAPPELLO.map((r) => `${c.rosso}${r}${c.reset}`).join("\n") + "\n" : "");
-const BIT = (c) => cappello(c) + [
+const BIT = (c) => [
   `${c.arancio}${ART[0]} ${c.verde}bit@informatica${c.reset}`,
   `${c.arancio}${ART[1]} ${c.verde}---------------${c.reset}`,
   `${c.arancio}${ART[2]} ${c.reset}Il sito degli studenti UNICAM, dal terminale.`,
@@ -200,7 +193,7 @@ function comando(db, cwd, linea, c) {
     case "echo": return resto;
     case "neofetch": {
       const info = [`${c.verde}studente@unicam${c.reset}`, `${c.verde}---------------${c.reset}`, `OS: Informatica GNU/Unicam`, `Corsi: ${Object.keys(db.corsi).length} · Materie: ${db.materie.length}`, "Shell: bash dei poveri 1.0", "Uptime: da quando è iniziata la sessione", "Memoria: 98% usata (formule di Analisi)"];
-      return cappello(c) + info.map((l, i) => `${c.arancio}${ART[i] || "             "}${c.reset} ${l}`).join("\n");
+      return info.map((l, i) => `${c.arancio}${ART[i] || "             "}${c.reset} ${l}`).join("\n");
     }
     case "studia": return "@studia";
     case "sudo": {

@@ -612,16 +612,19 @@
   var HAT_AT = {walk1: [10, 3], walk2: [10, 3], sit: [3, 3], play: [3, 3], sleep: [10, 7], ride: [11, 1]};
   // Cappello di Natale (1-26 dicembre): R rosso, S ombra, W bordo e pon pon. La punta cade all'indietro.
   var SANTA = [
-    "......oooo..",
-    "....ooRRRRo.",
-    "..ooRRRRRRRo",
-    ".oWoRRRRRRSo",
-    "oWWWoRRRRRSo",
-    "oWWWWWWWWWWo",
-    ".oWWWWWWWWWo",
-    "..oooooooooo"
+    "........oooo...",
+    "......ooRRRRo..",
+    ".....oRRRRRRRo.",
+    "...ooRRRRRRRRo.",
+    "..oRRoRRRRRRRSo",
+    ".oWWooRRRRRRRSo",
+    "oWWWWooooooooSo",
+    "oWWWWoWWWWWWWWo",
+    ".oWWoWWWWWWWWWo",
+    "..ooooooooooooo"
   ];
-  var SANTA_AT = {walk1: [9, 0], walk2: [9, 0], sit: [2, 0], play: [2, 0], sleep: [9, 4], ride: [10, 0]};
+  // Sporge sopra e a sinistra dello sprite (.bit-sprite ha overflow visibile).
+  var SANTA_AT = {walk1: [6, -2], walk2: [6, -2], sit: [-1, -2], play: [-1, -2], sleep: [6, 2], ride: [7, -2]};
   // Lo stesso cappello per il cane, nel suo foglio (fotogrammi 60x38, muso a sinistra): punta a destra.
   var SANTA_DOG = SANTA.map(function (r) { return r.split("").reverse().join(""); });
   // Dov'è la testa in ogni posa (colonna del centro, riga della sommità): il fumetto punta lì.
@@ -673,7 +676,7 @@
   // Il cappello del cane sta sopra il suo foglio: stesse coordinate del fotogramma, si gira con lui.
   function santaDog() {
     return '<svg class="bit-dog-santa" viewBox="0 0 60 38" preserveAspectRatio="none" shape-rendering="crispEdges">' +
-      "<g>" + rects(SANTA_DOG, 4, 3) + "</g></svg>";
+      "<g>" + rects(SANTA_DOG, 3, 1) + "</g></svg>";
   }
 
   // Lo sprite del gatto serve anche alla battaglia tra cani e gatti (assets/js/battaglia.js).
