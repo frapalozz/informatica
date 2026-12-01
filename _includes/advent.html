@@ -1,0 +1,38 @@
+{%- comment -%}
+  Modale di Advent of Code: il codice della leaderboard privata (advent_of_code_leaderboard
+  in _config.yml) e il link al sito. Lo apre il link nella barra in alto (assets/js/main.js);
+  senza JavaScript il link porta direttamente ad adventofcode.com.
+  Colori di Advent of Code; CSS qui sotto, così non serve ricompilare Tailwind.
+{%- endcomment -%}
+<style>
+  .aoc { width: min(420px, calc(100vw - 32px)); padding: 0; border: 1px solid #333340; border-radius: 10px; background: #0f0f23; color: #cccccc; font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  .aoc::backdrop { background: rgba(10,10,25,.55); backdrop-filter: blur(3px); }
+  .aoc-dentro { position: relative; padding: 22px 22px 20px; text-align: left; }
+  .aoc h2 { margin: 0 28px 4px 0; color: #00cc00; font-size: 1.35rem; font-weight: 700; text-shadow: 0 0 2px #00cc00, 0 0 6px #00cc00; }
+  .aoc h2 span { color: #ffff66; text-shadow: 0 0 5px #ffff66; }
+  .aoc p { margin: 10px 0 0; font-size: .9rem; line-height: 1.5; }
+  .aoc-x { position: absolute; top: 10px; right: 12px; padding: 2px 8px; color: #888; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+  .aoc-x:hover { color: #fff; }
+  .aoc-codice { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border: 1px solid #009900; border-radius: 6px; background: #10101a; }
+  .aoc-codice code { flex: 1; min-width: 0; color: #ffff66; font: inherit; font-size: 1.15rem; letter-spacing: .03em; user-select: all; white-space: nowrap; }
+  .aoc-copia { flex-shrink: 0; padding: 4px 10px; border: 1px solid #009900; border-radius: 4px; color: #00cc00; font: inherit; font-size: .85rem; cursor: pointer; }
+  .aoc-copia:hover { background: #00990022; }
+  .aoc-passi { color: #999; }
+  .aoc-passi b { color: #cccccc; font-weight: 600; }
+  .aoc-vai { display: block; margin-top: 18px; padding: 10px 14px; border-radius: 6px; background: #009900; color: #0f0f23; font-weight: 700; text-align: center; text-decoration: none; }
+  .aoc-vai:hover { background: #00cc00; }
+  .aoc :focus-visible { outline: 2px solid #ffff66; outline-offset: 2px; }
+</style>
+<dialog id="advent-dialog" class="aoc" aria-labelledby="advent-titolo">
+  <div class="aoc-dentro">
+    <button type="button" class="aoc-x" data-advent-close aria-label="Chiudi">×</button>
+    <h2 id="advent-titolo"><span>*</span> Advent of Code <span>*</span></h2>
+    <p>Sfidati con noi! Unisciti alla leaderboard privata degli studenti con questo codice:</p>
+    <div class="aoc-codice">
+      <code data-advent-codice>{{ site.advent_of_code_leaderboard }}</code>
+      <button type="button" class="aoc-copia" data-advent-copia>Copia</button>
+    </div>
+    <p class="aoc-passi">Su Advent of Code vai in <b>[Leaderboard]</b> → <b>[Private Leaderboard]</b>, incolla il codice e premi <b>[Join]</b>.</p>
+    <a class="aoc-vai" href="https://adventofcode.com/" target="_blank" rel="noopener">Apri Advent of Code ↗</a>
+  </div>
+</dialog>

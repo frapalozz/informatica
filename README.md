@@ -312,6 +312,7 @@ Tutto in `_config.yml`:
 | `snow` | Neve da dicembre a febbraio |
 | `invader` | Easter egg: dopo 1 minuto sul sito (solo desktop) compare un alieno pixel che spara al cursore; cliccandolo esplode e torna dopo un altro minuto |
 | `advent_of_code` | Link "Advent Of Code" dall'1 al 25 dicembre |
+| `advent_of_code_leaderboard` | Codice della leaderboard privata: il link apre un modale con il codice (da copiare) e il pulsante per Advent of Code. Vuoto: il link apre direttamente il sito |
 | `risorsa.endpoint`, `risorsa.github_repo` | Destinazione del form (vedi sopra) |
 | `legacy_notice` | Avviso con redirect se il sito viene aperto dal vecchio dominio (`enabled: false` di default) |
 
