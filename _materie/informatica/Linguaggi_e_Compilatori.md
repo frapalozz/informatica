@@ -10,6 +10,7 @@ aggiornamento: "2026-11-26"
 immagine: "https://art.pixilart.com/sr20733dbe4f7aws3.png"
 corso: ["Informatica"]
 descrizione: "In informatica, i linguaggi e i compilatori sono elementi fondamentali per la programmazione e l'esecuzione di software. I linguaggi di programmazione sono strumenti che permettono agli sviluppatori di scrivere istruzioni che un computer può comprendere ed eseguire. I compilatori, invece, sono programmi che traducono il codice scritto in un linguaggio di programmazione in un linguaggio che il computer può direttamente eseguire, chiamato linguaggio macchina."
+descrizione_en: "In computer science, languages and compilers are fundamental to programming and running software. Programming languages let developers write instructions that a computer can understand and execute. Compilers are programs that translate code written in a programming language into a language the computer can run directly, called machine language."
 webex: "https://unicam.webex.com/meet/luca.tesei"
 materiale:
   url: "https://classroom.google.com/c/ODE0NDM0MzExNjMy?cjc=a42iw2hq"

@@ -25,14 +25,14 @@
 </style>
 <dialog id="advent-dialog" class="aoc" aria-labelledby="advent-titolo">
   <div class="aoc-dentro">
-    <button type="button" class="aoc-x" data-advent-close aria-label="Chiudi">×</button>
+    <button type="button" class="aoc-x" data-advent-close aria-label="Chiudi" data-en-aria-label="Close">×</button>
     <h2 id="advent-titolo"><span>*</span> Advent of Code <span>*</span></h2>
-    <p>Sfidati con noi! Unisciti alla leaderboard privata degli studenti con questo codice:</p>
+    <p data-en="Take the challenge with us! Join the students' private leaderboard with this code:">Sfidati con noi! Unisciti alla leaderboard privata degli studenti con questo codice:</p>
     <div class="aoc-codice">
       <code data-advent-codice>{{ site.advent_of_code_leaderboard }}</code>
-      <button type="button" class="aoc-copia" data-advent-copia>Copia</button>
+      <button type="button" class="aoc-copia" data-advent-copia data-en="Copy">Copia</button>
     </div>
-    <p class="aoc-passi">Su Advent of Code vai in <b>[Leaderboard]</b> → <b>[Private Leaderboard]</b>, incolla il codice e premi <b>[Join]</b>.</p>
-    <a class="aoc-vai" href="https://adventofcode.com/" target="_blank" rel="noopener">Apri Advent of Code ↗</a>
+    <p class="aoc-passi" data-en-html="On Advent of Code go to &lt;b&gt;[Leaderboard]&lt;/b&gt; → &lt;b&gt;[Private Leaderboard]&lt;/b&gt;, paste the code and press &lt;b&gt;[Join]&lt;/b&gt;.">Su Advent of Code vai in <b>[Leaderboard]</b> → <b>[Private Leaderboard]</b>, incolla il codice e premi <b>[Join]</b>.</p>
+    <a class="aoc-vai" href="https://adventofcode.com/" target="_blank" rel="noopener" data-en="Open Advent of Code ↗">Apri Advent of Code ↗</a>
   </div>
 </dialog>

@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/da5950b8eead.gif"
 corso: ["Comunicazione"]
 descrizione: "Caratteristiche di un gioco e teoria del divertimento; La differenza tra game e play e tra giocattolo, gioco e giocare, il compito e i doveri etici del game designer; Principali caratteristiche dei giochi con uno sguardo particolare a boardgame, serious game, urban game; Approcci, processi e tecniche di game design; Caratteristiche generali e organizzazione delle infrastrutture di supporto: protocolli di comunicazione, problematiche relative alla comunicazione real-time, problematiche relative ai device mobili, e scalabilità; Peculiarità di design, prototipizzazione e testing dei giochi multigiocatore; Ambiente di sviluppo Unity."
+descrizione_en: "What makes a game and the theory of fun; the difference between game and play and between toy, game and playing; the role and ethical duties of the game designer; main features of games, with a focus on board games, serious games and urban games; game design approaches, processes and techniques; general features and organisation of the supporting infrastructure: communication protocols, real-time communication issues, mobile device issues and scalability; design, prototyping and testing of multiplayer games; the Unity development environment."
 webex: "https://unicam.webex.com/meet/carlo.cuomo"
 materiale:
   url: "https://drive.google.com/drive/folders/1Z8S_7WjyfN1NuPx7wevqUFKKrvORwb42"

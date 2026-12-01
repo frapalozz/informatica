@@ -8,11 +8,11 @@
 {%- endcomment -%}
 {%- assign u = include.url | default: "" -%}
 {%- if u == "" -%}
-<span class="{{ include.class }}">{{ include.label }}</span>
+<span class="{{ include.class }}" data-en-parole>{{ include.label }}</span>
 {%- elsif u contains "://" -%}
-<a href="{{ u }}" target="_blank" rel="noopener" class="{{ include.class }} underline">{{ include.label }}</a>
+<a href="{{ u }}" target="_blank" rel="noopener" class="{{ include.class }} underline" data-en-parole>{{ include.label }}</a>
 {%- elsif u contains "/assets/" -%}
-<a href="{{ u | relative_url }}" target="_blank" rel="noopener" class="{{ include.class }} underline">{{ include.label }}</a>
+<a href="{{ u | relative_url }}" target="_blank" rel="noopener" class="{{ include.class }} underline" data-en-parole>{{ include.label }}</a>
 {%- else -%}
-<a href="{{ u | relative_url }}" class="{{ include.class }} underline">{{ include.label }}</a>
+<a href="{{ u | relative_url }}" class="{{ include.class }} underline" data-en-parole>{{ include.label }}</a>
 {%- endif -%}

@@ -18,6 +18,8 @@
   {% include footer.html %}
   {% if site.donation_url != "" %}{% include donation.html %}{% endif %}
 
+  <script type="application/json" id="traduzioni">{{ site.data.traduzioni | jsonify }}</script>
+  <script src="{{ '/assets/js/lingua.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
   {% if site.snow %}<script src="{{ '/assets/js/snow.js' | relative_url }}" defer></script>{% endif %}
   {% if site.assistente.enabled %}<script src="{{ '/assets/js/assistente.js' | relative_url }}" data-dati="{{ '/assistente.json' | relative_url }}" data-nome="{{ site.assistente.nome | default: 'Bit' | escape }}" data-nome-cane="{{ site.assistente.nome_cane | default: 'Buddy' | escape }}" data-chiacchiere="{{ site.assistente.chiacchiere }}" defer></script>{% endif %}

@@ -8,4 +8,4 @@
 {%- else -%}
   {%- assign state_class = "dark:text-white text-black" -%}
 {%- endif -%}
-<a href="{{ include.link | relative_url }}" class="flex h-full justify-center items-center border dark:border-zinc-700 border-zinc-400 {{ pos_class }} {{ state_class }} text-sm text-center md:text-base font-medium px-2 py-px rounded transition-all duration-300 min-h-6">{{ include.text }}</a>
+<a href="{{ include.link | relative_url }}" class="flex h-full justify-center items-center border dark:border-zinc-700 border-zinc-400 {{ pos_class }} {{ state_class }} text-sm text-center md:text-base font-medium px-2 py-px rounded transition-all duration-300 min-h-6"{% if include.en %} data-en="{{ include.en | escape }}"{% endif %}>{{ include.text }}</a>

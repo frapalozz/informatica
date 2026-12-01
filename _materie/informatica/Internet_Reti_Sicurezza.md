@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/5edefdf2e8ed41b.gif"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Cosa è internet 🌐"
+descrizione_en: "What is the internet 🌐"
 webex: "https://unicam.webex.com/meet/fausto.marcantoni"
 materiale:
   url: "https://computerscience.unicam.it/marcantoni/"

@@ -24,16 +24,16 @@
 <section id="terminale-pc" class="cli" aria-labelledby="terminale-pc-titolo">
   <div class="cli-barra">
     <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
-    <span id="terminale-pc-titolo">Usa il sito dal terminale</span>
+    <span id="terminale-pc-titolo" data-en="Use the site from your terminal">Usa il sito dal terminale</span>
   </div>
   <div class="cli-schermo">
-    <p class="cli-nota"># Corsi, materie e link anche senza browser. Copia un comando nel terminale del tuo PC.</p>
-    <p class="cli-nota" style="margin-top:.7rem"># macOS, Linux e Git Bash</p>
-    <p class="cli-riga"><span class="cli-prompt">$</span><code>bash &lt;(curl -s informatica.palozz.com/terminale)</code><button type="button" data-copia aria-label="Copia il comando">{% include copia.svg %}</button></p>
+    <p class="cli-nota" data-en="# Courses, subjects and links without a browser. Copy a command into your computer's terminal."># Corsi, materie e link anche senza browser. Copia un comando nel terminale del tuo PC.</p>
+    <p class="cli-nota" style="margin-top:.7rem" data-en="# macOS, Linux and Git Bash"># macOS, Linux e Git Bash</p>
+    <p class="cli-riga"><span class="cli-prompt">$</span><code>bash &lt;(curl -s informatica.palozz.com/terminale)</code><button type="button" data-copia aria-label="Copia il comando" data-en-aria-label="Copy the command">{% include copia.svg %}</button></p>
     <p class="cli-nota"># Windows (PowerShell)</p>
-    <p class="cli-riga"><span class="cli-prompt">PS&gt;</span><code>irm informatica.palozz.com/terminale.ps1 | iex</code><button type="button" data-copia aria-label="Copia il comando">{% include copia.svg %}</button></p>
-    <p class="cli-nota"># Dentro: <span class="cli-dir">ls</span> per guardare, <span class="cli-dir">cd informatica</span> per entrare, <span class="cli-dir">open</span> per aprire un link, <span class="cli-dir">help</span> per tutto il resto, <span class="cli-dir">exit</span> per uscire.</p>
-    <p class="cli-nota"># Solo un'occhiata? <span class="cli-dir">curl informatica.palozz.com</span></p>
+    <p class="cli-riga"><span class="cli-prompt">PS&gt;</span><code>irm informatica.palozz.com/terminale.ps1 | iex</code><button type="button" data-copia aria-label="Copia il comando" data-en-aria-label="Copy the command">{% include copia.svg %}</button></p>
+    <p class="cli-nota" data-en-html="# Inside: &lt;span class=&quot;cli-dir&quot;&gt;ls&lt;/span&gt; to look around, &lt;span class=&quot;cli-dir&quot;&gt;cd informatica&lt;/span&gt; to go in, &lt;span class=&quot;cli-dir&quot;&gt;open&lt;/span&gt; to open a link, &lt;span class=&quot;cli-dir&quot;&gt;help&lt;/span&gt; for everything else, &lt;span class=&quot;cli-dir&quot;&gt;exit&lt;/span&gt; to quit. The terminal speaks Italian."># Dentro: <span class="cli-dir">ls</span> per guardare, <span class="cli-dir">cd informatica</span> per entrare, <span class="cli-dir">open</span> per aprire un link, <span class="cli-dir">help</span> per tutto il resto, <span class="cli-dir">exit</span> per uscire.</p>
+    <p class="cli-nota" data-en-html="# Just a quick look? &lt;span class=&quot;cli-dir&quot;&gt;curl informatica.palozz.com&lt;/span&gt;"># Solo un'occhiata? <span class="cli-dir">curl informatica.palozz.com</span></p>
     <p style="margin-top:.7rem"><span class="cli-prompt">studente@unicam:~$</span> <span class="cli-cursore"></span></p>
   </div>
 </section>
@@ -41,7 +41,7 @@
   document.querySelectorAll("#terminale-pc [data-copia]").forEach(function (b) {
     b.addEventListener("click", function () {
       var testo = b.parentNode.querySelector("code").textContent;
-      var fatto = function () { b.setAttribute("aria-label", "Copiato"); b.style.color = "#39ff6a"; setTimeout(function () { b.style.color = ""; b.setAttribute("aria-label", "Copia il comando"); }, 1500); };
+      var fatto = function () { b.setAttribute("aria-label", window.Lingua ? Lingua.t("copiato", "Copiato") : "Copiato"); b.style.color = "#39ff6a"; setTimeout(function () { b.style.color = ""; b.setAttribute("aria-label", window.Lingua && Lingua.corrente === "en" ? "Copy the command" : "Copia il comando"); }, 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(testo).then(fatto, function () {});
     });
   });

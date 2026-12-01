@@ -10,6 +10,7 @@ aggiornamento: "2026-10-26"
 immagine: "https://art.pixilart.com/e4a9bb929af8630.gif"
 corso: ["Informatica"]
 descrizione: "La ricerca operativa (nota anche come teoria delle decisioni, scienza della gestione o, in inglese, operations research (\"Operational Research\" in Europa) e indicata con le sigle RO o OR) è la branca della matematica applicata in cui problemi decisionali complessi vengono analizzati e risolti mediante modelli matematici e metodi quantitativi avanzati..."
+descrizione_en: "Operations research (also known as decision theory or management science, abbreviated OR) is the branch of applied mathematics in which complex decision problems are analysed and solved with mathematical models and advanced quantitative methods..."
 webex: "https://unicam.webex.com/meet/renato.deleone"
 materiale:
   url: "https://classroom.google.com/u/1/c/NzU2MTc3MjEyNzUz"

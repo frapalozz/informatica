@@ -10,6 +10,7 @@ aggiornamento: "2025-09-24"
 immagine: "https://art.pixilart.com/512a3f3675c2.png"
 corso: ["Informatica"]
 descrizione: "L'impresa e il suo ambiente: economia, tecnologia e istituzioni. Il comportamento dell'impresa: modelli. Il management della produzione. Il marketing. La struttura organizzativa. La strategia: quadro introduttivo. Innovazione e vantaggio competitivo. Funzione finanziaria."
+descrizione_en: "The firm and its environment: economy, technology and institutions. How firms behave: models. Production management. Marketing. Organisational structure. Strategy: an introduction. Innovation and competitive advantage. The finance function."
 webex: "https://unicam.webex.com/meet/grid.thoma"
 materiale:
   url: "https://docenti.unicam.it/pdett.aspx?UteId=617&tv=m&ru=RU"

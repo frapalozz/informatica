@@ -16,21 +16,21 @@ layout: default
 
     <div class="lg:w-6/12 w-full flex flex-col justify-center items-start relative z-[60]">
       <h1 class="dark:text-white text-black text-3xl font-bold mb-4 md:mb-5 cursor-default">{{ page.title }}</h1>
-      <p class="text-sm dark:text-zinc-400 text-zinc-600 cursor-default">{{ page.descrizione }}</p>
+      <p class="text-sm dark:text-zinc-400 text-zinc-600 cursor-default"{% if page.descrizione_en %} data-en="{{ page.descrizione_en | escape }}"{% endif %}>{{ page.descrizione }}</p>
 
       {% if page.webex %}
-      <a href="{{ page.webex }}" data-bit-voce="webex" class="dark:bg-white bg-black px-5 py-3 dark:text-zinc-900 text-zinc-100 font-bold text-lg border-0 rounded-md mt-5 mb-3">{% if is_extra %}Visualizza Risorsa{% else %}Webex{% endif %}</a>
+      <a href="{{ page.webex }}" data-bit-voce="webex" class="dark:bg-white bg-black px-5 py-3 dark:text-zinc-900 text-zinc-100 font-bold text-lg border-0 rounded-md mt-5 mb-3"{% if is_extra %} data-en="View resource"{% endif %}>{% if is_extra %}Visualizza Risorsa{% else %}Webex{% endif %}</a>
       {% endif %}
 
       {% unless is_extra %}
         {% if page.materiale %}
-          {% include materia-row.html titolo="Materiale didattico" voce=page.materiale id="materiale" %}
+          {% include materia-row.html titolo="Materiale didattico" en="Course material" voce=page.materiale id="materiale" %}
         {% endif %}
         {% if page.registrazioni %}
-          {% include materia-row.html titolo="Registrazioni" voce=page.registrazioni id="registrazioni" %}
+          {% include materia-row.html titolo="Registrazioni" en="Recordings" voce=page.registrazioni id="registrazioni" %}
         {% endif %}
         {% if page.prove %}
-          {% include materia-row.html titolo="Prove passate" voce=page.prove id="prove" %}
+          {% include materia-row.html titolo="Prove passate" en="Past exams" voce=page.prove id="prove" %}
         {% endif %}
       {% endunless %}
     </div>

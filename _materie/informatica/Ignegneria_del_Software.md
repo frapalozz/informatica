@@ -10,6 +10,7 @@ aggiornamento: "2025-10-29"
 immagine: "https://art.pixilart.com/4d6681bab8fe189.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "L'ingegneria del software è una disciplina che applica principi e metodologie ingegneristiche allo sviluppo, la gestione e la manutenzione di sistemi software. In pratica, si tratta di un approccio sistematico e rigoroso per creare software affidabile, efficiente e che soddisfi le esigenze degli utenti."
+descrizione_en: "Software engineering is a discipline that applies engineering principles and methods to the development, management and maintenance of software systems. In practice, it is a systematic and rigorous approach to building software that is reliable, efficient and meets users' needs."
 webex: "https://unicam.webex.com/meet/andrea.morichetta"
 materiale:
   url: "https://classroom.google.com/c/ODEwNjMyNDUwNzE5?cjc=25otuefr"

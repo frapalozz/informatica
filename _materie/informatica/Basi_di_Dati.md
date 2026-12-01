@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/watermark/06ddca2df223cfa.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "In informatica una base di dati, detta anche database, è una collezione di dati organizzati immagazzinata e accessibile per via elettronica."
+descrizione_en: "In computer science a database is an organised collection of data, stored and accessed electronically."
 webex: "https://unicam.webex.com/meet/barbara.re"
 materiale:
   url: "https://elearning.unicam.it/course/view.php?id=473"

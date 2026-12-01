@@ -22,11 +22,12 @@ La home permette di scegliere il corso (**Informatica** o **Computer Science**).
 10. [Configurazione del sito](#configurazione-del-sito)
 11. [Bit, l'assistente del sito](#bit-lassistente-del-sito)
 12. [Il terminale](#il-terminale)
-13. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
-14. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
-15. [Vecchi URL e redirect](#vecchi-url-e-redirect)
-16. [Risoluzione dei problemi](#risoluzione-dei-problemi)
-17. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
+13. [Traduzione in inglese](#traduzione-in-inglese)
+14. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
+15. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
+16. [Vecchi URL e redirect](#vecchi-url-e-redirect)
+17. [Risoluzione dei problemi](#risoluzione-dei-problemi)
+18. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
 
 ---
 
@@ -154,6 +155,7 @@ aggiornamento: "2026-10-17"                # AAAA-MM-GG: alimenta "Aggiornato X 
 immagine: "https://..."                    # immagine della card
 corso: ["Informatica", "Comunicazione"]    # etichette mostrate sulla card
 descrizione: "Testo descrittivo della materia..."
+descrizione_en: "The same description in English..."   # facoltativo: per l'interruttore IT/EN
 webex: "https://..."                       # pulsante "Webex"
 materiale:                                 # riga "Materiale didattico"
   url: "https://..."
@@ -464,6 +466,24 @@ Dal PC, `chat` e `who` rispondono con il link alla chat nel browser: la chat è 
 | `/clear` | Pulisce lo schermo |
 | `/help` | Elenco dei comandi della chat |
 | `/esci` (anche `/exit`, `/quit`, `/q`) | Esce dalla chat e torna al terminale |
+
+## Traduzione in inglese
+
+In alto a destra c'è l'interruttore **IT / EN** (`assets/js/lingua.js`). La traduzione avviene nel browser: gli indirizzi restano gli stessi e non ci sono pagine duplicate.
+
+- **Lingua iniziale**: `?lang=en` o `?lang=it` nell'indirizzo; altrimenti quella scelta l'ultima volta; altrimenti la lingua del browser (inglese se viene prima dell'italiano); altrimenti italiano.
+- **Testi delle pagine**: nei template l'italiano resta il testo normale, l'inglese sta accanto in un attributo:
+
+| Attributo | Cosa traduce |
+|---|---|
+| `data-en="..."` | il testo dell'elemento (solo elementi senza altri tag dentro) |
+| `data-en-html="..."` | il contenuto con markup (es. il titolo della home con lo `<span>`) |
+| `data-en-aria-label`, `data-en-placeholder`, `data-en-title`… | l'attributo con lo stesso nome |
+| `data-en-parole` | il testo, con la lista `parole` di `_data/traduzioni.yml` |
+
+- **Descrizioni**: `descrizione_en` nelle materie (`_materie/`) e nei corsi (`_data/corsi.yml`). Se manca si vede l'italiano.
+- **`_data/traduzioni.yml`**: `testi` sono le frasi scritte dal JavaScript ("3 days ago", "Sent!"…); `parole` sono i nomi brevi che arrivano dai dati (risorse extra come "Appunti" → "Notes", badge, prove passate), tradotti pezzo per pezzo.
+- I titoli delle materie restano quelli ufficiali. Bit, i terminali, la chat e la battaglia restano in italiano.
 
 ## Stile e CSS (Tailwind)
 

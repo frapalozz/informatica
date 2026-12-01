@@ -70,6 +70,15 @@ Convenzioni:
 - Quando modifichi una materia aggiorna `aggiornamento` con la data di oggi.
 - Se aggiungi una materia con una sigla o un soprannome comune, aggiungilo anche in `alias:` di `_data/assistente.yml`, così Bit la riconosce.
 - Usa la sintassi YAML a blocchi come nei file esistenti e virgolette doppie per le stringhe.
+- Aggiungi anche `descrizione_en`, la descrizione in inglese (interruttore IT/EN del sito). Se manca si vede l'italiano; se la descrizione è già in inglese non serve.
+
+## Traduzione in inglese
+
+Il sito ha un interruttore IT/EN (`assets/js/lingua.js`): tutto nel browser, gli indirizzi non cambiano.
+- Nei template l'italiano resta il testo normale; accanto si mette l'inglese: `data-en="..."` (testo), `data-en-html="..."` (con markup, solo testi nostri), `data-en-<attributo>` (es. `data-en-aria-label`, `data-en-placeholder`). Solo su elementi "foglia": `data-en` sostituisce tutto il testo.
+- Le frasi scritte dal JavaScript e i nomi brevi che arrivano dai dati (risorse extra, badge, prove) stanno in `_data/traduzioni.yml`; per i secondi l'elemento ha `data-en-parole`.
+- Se aggiungi testo visibile in un template, aggiungi anche il suo `data-en`.
+- Bit, i terminali, la chat e la battaglia restano in italiano.
 
 ## Prove passate
 

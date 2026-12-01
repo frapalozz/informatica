@@ -1,3 +1,9 @@
+<style>
+  /* Interruttore IT/EN (assets/js/lingua.js) */
+  .lingua-btn { min-width: 44px; min-height: 40px; padding: 0 10px; border-width: 2px; border-style: solid; border-radius: 8px; background: transparent; font-weight: 700; font-size: .95rem; letter-spacing: .04em; cursor: pointer; transition: border-color .3s; }
+  .lingua-btn:hover { border-color: currentColor; }
+  .lingua-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
 <header class="nav dark:bg-stone-950/30 bg-stone-100/30 backdrop-blur-sm max-w-screen-2xl w-full center px-3.5 md:px-4 lg:px-6 xl:px-8 flex flex-col items-center fixed z-[100] top-0 mb-9">
 
   {% if site.advent_of_code %}
@@ -17,8 +23,9 @@
       </a>
     </div>
 
-    <div>
-      <a aria-label="Risorsa" href="{{ '/risorsa/' | relative_url }}" class="md:min-h-[43px] md:min-w-[184px] dark:bg-white bg-black text-white dark:text-black xl:px-5 lg:px-4 md:px-3.5 px-3 xl:py-3.5 lg:py-3 py-2 rounded-lg xl:text-lg font-bold hover:shadow-lg dark:hover:shadow-zinc-700 hover:shadow-zinc-300 duration-300 transition-all">Aggiungi risorsa</a>
+    <div class="flex flex-row items-center gap-3">
+      <button type="button" data-lingua lang="en" aria-label="Switch to English" class="lingua-btn dark:text-white text-black dark:border-zinc-700 border-zinc-400">EN</button>
+      <a aria-label="Risorsa" data-en-aria-label="Resource" data-en="Add resource" href="{{ '/risorsa/' | relative_url }}" class="md:min-h-[43px] md:min-w-[184px] dark:bg-white bg-black text-white dark:text-black xl:px-5 lg:px-4 md:px-3.5 px-3 xl:py-3.5 lg:py-3 py-2 rounded-lg xl:text-lg font-bold hover:shadow-lg dark:hover:shadow-zinc-700 hover:shadow-zinc-300 duration-300 transition-all">Aggiungi risorsa</a>
     </div>
   </nav>
 

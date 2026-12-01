@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/92b29f741979c8b.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Il corso intende dare una trattazione complessiva di modelli astratti di computazione utili a studiare le principali proprietà di linguaggi e modelli di calcolo, di algoritmi e programmi nonché dei problemi che si devono affrontare e risolvere con l'elaboratore."
+descrizione_en: "The course gives a complete treatment of abstract models of computation, used to study the main properties of languages and models of computation, of algorithms and programs, and of the problems to be tackled and solved with a computer."
 webex: "https://unicam.webex.com/meet/flavio.corradini"
 materiale:
   url: "https://t.me/+OBxl7LOP9XdhZTlk"

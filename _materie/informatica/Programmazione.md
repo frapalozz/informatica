@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/sr2d8603a3e5205.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Algoritmi, programmi, linguaggi di programmazione. Compilatori, interpreti e approccio Java. Tipi di dato primitivi in Java. Sistema dei tipi, strutture dati di base e relativi algoritmi. Concetti fondamentali di programmazione procedurale. Iterazione e ricorsione. Programmazione orientata agli oggetti in Java. Ambiente di sviluppo Eclipse."
+descrizione_en: "Algorithms, programs, programming languages. Compilers, interpreters and the Java approach. Primitive data types in Java. Type system, basic data structures and their algorithms. Fundamentals of procedural programming. Iteration and recursion. Object-oriented programming in Java. The Eclipse development environment."
 webex: "https://unicam.webex.com/meet/luca.padovani"
 materiale:
   url: "https://elearning.unicam.it/course/view.php?id=391"

@@ -1,0 +1,62 @@
+# Traduzioni in inglese usate da assets/js/lingua.js (interruttore IT/EN nella barra in alto).
+# I testi delle pagine sono tradotti direttamente nei template con data-en="..." (vedi README,
+# sezione "Traduzione in inglese"); qui ci sono solo:
+#   testi:  frasi usate dal JavaScript (chiave → inglese)
+#   parole: nomi brevi che arrivano dai dati (risorse extra, badge, prove passate).
+#           Si traducono le parti uguali, dalla più lunga alla più corta: "Appunti Danilo" → "Notes Danilo".
+# Quello che non è qui resta in italiano.
+
+testi:
+  oggi: "today"
+  ieri: "1 day ago"
+  giorni_fa: "{n} days ago"
+  inviato: "Sent!"
+  completa_github: "Finish sending it on GitHub"
+  riprova: "Try again later!"
+  monetina: "+1 coin"
+  copia: "Copy"
+  copiato: "Copied!"
+
+parole:
+  "Appunti libro": "Book notes"
+  "Appunti": "Notes"
+  "App.": "Notes"
+  "Esercizi risolti": "Solved exercises"
+  "Esercizi Risolti": "Solved exercises"
+  "Esercizi Esami": "Exam exercises"
+  "Esercizi Esame": "Exam exercises"
+  "Esercizi": "Exercises"
+  "Ex. Lab": "Lab exercises"
+  "Libro bozza": "Draft book"
+  "Libro": "Book"
+  "Formul. 1° Parz.": "Formulas midterm 1"
+  "Formul. 2° Parz.": "Formulas midterm 2"
+  "Formulario": "Formula sheet"
+  "Domande ripasso": "Review questions"
+  "Domande Ripasso": "Review questions"
+  "Domande": "Questions"
+  "Soluzioni Esami": "Exam solutions"
+  "Prove Risolte": "Solved exams"
+  "Altre Prove": "Other exams"
+  "Prova": "Test"
+  "Riassunto": "Summary"
+  "Teoremi": "Theorems"
+  "Risorsa integrativa": "Extra resource"
+  "Risorse": "Resources"
+  "Lezioni Teoria": "Theory lectures"
+  "Modulo domande": "Questions form"
+  "Modulo Progetto": "Project form"
+  "Progetto": "Project"
+  "Registrazioni Lab.": "Lab recordings"
+  "Slide Tutorato": "Tutoring slides"
+  "Webex Tutorato": "Tutoring Webex"
+  "Webex laboratorio": "Lab Webex"
+  "Tut.": "Tutoring"
+  "Pass.": "Password"
+  "fac simile": "mock exam"
+  "Comunicazione": "Communication"
+  "Programmazione": "Programming"
+  "Algoritmi": "Algorithms"
+  "Altro": "Other"
+  "Prove passate": "Past exams"
+  "Immagine": "Image"

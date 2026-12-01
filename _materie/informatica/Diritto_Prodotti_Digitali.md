@@ -10,6 +10,7 @@ aggiornamento: "2025-10-22"
 immagine: "https://art.pixilart.com/sr2a4ad25067baws3.png"
 corso: ["Comunicazione"]
 descrizione: "Il diritto dei prodotti digitali, in Italia e in Europa, riguarda la disciplina giuridica dei beni e servizi offerti in formato digitale, come software, contenuti digitali e servizi online."
+descrizione_en: "Digital products law, in Italy and in Europe, covers the legal rules for goods and services offered in digital form, such as software, digital content and online services."
 materiale:
   url: "https://docenti.unicam.it/pdett.aspx?UteId=526&IDPADRE=3334&tv=m&ru=PO"
   label: "Portale D."

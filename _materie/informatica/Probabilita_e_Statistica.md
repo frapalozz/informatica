@@ -10,6 +10,7 @@ aggiornamento: "2025-09-24"
 immagine: "https://art.pixilart.com/6cc31f9ae9fde9d.png"
 corso: ["Informatica"]
 descrizione: "Assiomi della Probabilità. Probabilità condizionata ed indipendenza. Teorema di Bayes. Variabili aleatorie discrete e continue. Funzioni di distribuzione di una variabile aleatoria discreta e continua e concetto di integrale. Teoremi limite ed applicazioni. Catene di Markov.                       Popolazione e campione. Statistica descrittiva. Intervalli di fiducia. Test statistici. Laboratorio di probabilità e statistica utilizzando il software statistico R."
+descrizione_en: "Axioms of probability. Conditional probability and independence. Bayes' theorem. Discrete and continuous random variables. Distribution functions of discrete and continuous random variables and the concept of integral. Limit theorems and applications. Markov chains. Population and sample. Descriptive statistics. Confidence intervals. Statistical tests. Probability and statistics lab with the R statistical software."
 webex: "https://unicam.webex.com/meet/simona.bernabei"
 materiale:
   url: "https://elearning.unicam.it/course/view.php?id=506"

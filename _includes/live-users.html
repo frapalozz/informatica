@@ -32,14 +32,15 @@
      data-turn-user="{{ lu.turn_username | default: '' | escape }}"
      data-turn-cred="{{ lu.turn_credential | default: '' | escape }}">
   <button type="button" class="live-users__optin" data-live-optin hidden
-          title="Si collega agli altri visitatori con WebRTC: il tuo indirizzo IP sarà visibile agli altri partecipanti. Puoi smettere chiudendo la scheda.">
+          title="Si collega agli altri visitatori con WebRTC: il tuo indirizzo IP sarà visibile agli altri partecipanti. Puoi smettere chiudendo la scheda."
+          data-en-title="Connects to other visitors with WebRTC: your IP address will be visible to the other participants. You can stop by closing the tab.">
     <span class="live-users__ring" aria-hidden="true"></span>
     <span class="live-users__optin-text">
-      <span>Vedi chi è online</span>
-      <span class="live-users__optin-note">condivide il tuo IP</span>
+      <span data-en="See who's online">Vedi chi è online</span>
+      <span class="live-users__optin-note" data-en="shares your IP">condivide il tuo IP</span>
     </span>
   </button>
-  <p class="live-users__view" data-live-view hidden title="Persone che stanno guardando il sito in questo momento">
+  <p class="live-users__view" data-live-view hidden title="Persone che stanno guardando il sito in questo momento" data-en-title="People looking at the site right now">
     <span class="live-users__dot" aria-hidden="true"></span>
     <span><span class="live-users__count" data-live-count>1</span> <span class="live-users__label">online</span></span>
   </p>

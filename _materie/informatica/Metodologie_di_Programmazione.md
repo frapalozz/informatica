@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/watermark/sr29185f134d1ae.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Metodologia orientata agli oggetti per la costruzione del software, principi della programmazione funzionale e la loro integrazione nei linguaggi orientati agli oggetti con particolare attenzione all'elaborazione dei dati"
+descrizione_en: "Object-oriented methodology for building software, principles of functional programming and how they are integrated into object-oriented languages, with a focus on data processing."
 webex: "https://unicam.webex.com/meet/michele.loreti"
 materiale:
   url: "https://elearning.unicam.it/course/view.php?id=515"

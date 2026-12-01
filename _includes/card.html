@@ -1,8 +1,10 @@
 {%- assign m = include.m -%}
 {%- if m.semestre == "extra" -%}
   {%- assign tipo = "extra" -%}
+  {%- assign tipo_en = "extra" -%}
 {%- else -%}
   {%- assign tipo = m.semestre | append: "° Semestre" -%}
+  {%- assign tipo_en = "Semester " | append: m.semestre -%}
 {%- endif -%}
 <a href="{{ m.url | relative_url }}"
    data-card data-anno="{{ m.anno }}" data-title="{{ m.title | downcase | escape }}" data-date="{{ m.aggiornamento }}"
@@ -22,7 +24,7 @@
       </div>
       <div class="relative flex flex-row gap-1">
         {% for c in m.corso %}
-        <div class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px text-center font-semibold border border-stone-700 dark:border-stone-500">{{ c }}</div>
+        <div class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px text-center font-semibold border border-stone-700 dark:border-stone-500" data-en-parole>{{ c }}</div>
         {% endfor %}
       </div>
     </div>
@@ -30,10 +32,10 @@
     <div class="flex flex-row w-full justify-between items-center">
       <div class="flex flex-row justify-start items-center">
         <div class="dark:bg-zinc-100 bg-zinc-900 dark:text-black text-white rounded-full px-2 py-px font-medium">
-          <p class="text-[12px]">{{ tipo }}</p>
+          <p class="text-[12px]" data-en="{{ tipo_en }}">{{ tipo }}</p>
         </div>
       </div>
-      <div class="dark:text-white/65 text-black/70 text-xs">Aggiornato <span data-ago>{{ m.aggiornamento | date: "%d/%m/%Y" }}</span></div>
+      <div class="dark:text-white/65 text-black/70 text-xs"><span data-en="Updated">Aggiornato</span> <span data-ago>{{ m.aggiornamento | date: "%d/%m/%Y" }}</span></div>
     </div>
   </div>
 </a>

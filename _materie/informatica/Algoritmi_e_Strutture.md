@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/f3a2793473dd936.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Il ruolo degli algoritmi nel processo di problem solving, Differenze tra il caso ottimo, medio e pessimo dei comportamenti di un algoritmo, Analisi asintotica di limiti superiori o medi di complessità, Notazione \"O grande\": definizione formale, Notazione \"O grande\": uso, Notazione \"o piccolo\", \"omega grande\" e \"theta grande\", Misurazioni empiriche di prestazioni..."
+descrizione_en: "The role of algorithms in problem solving, the difference between best, average and worst case behaviour of an algorithm, asymptotic analysis of upper and average complexity bounds, \"big O\" notation: formal definition and use, \"little o\", \"big omega\" and \"big theta\" notations, empirical performance measurements..."
 webex: "https://unicam.webex.com/meet/emanuela.merelli"
 materiale:
   url: "https://classroom.google.com/u/2/c/NzE5NTAyMzkwMDQ4"

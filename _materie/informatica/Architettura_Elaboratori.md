@@ -10,6 +10,7 @@ aggiornamento: "2025-10-17"
 immagine: "https://art.pixilart.com/190f5db1b87dbfc.png"
 corso: ["Informatica","Comunicazione"]
 descrizione: "Organizzazione della macchina a livello di linguaggio macchina. Organizzazione e architettura del sistema di memoria. Valutazione e prestazioni"
+descrizione_en: "Organisation of the computer at the machine language level. Organisation and architecture of the memory system. Evaluation and performance."
 webex: "https://unicam.webex.com/meet/diletta.cacciagrano"
 materiale:
   url: "https://drive.google.com/drive/u/7/folders/1-SGODclTwGAbJrGFwyGe_3olB6Axsl4f"

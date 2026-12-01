@@ -7,7 +7,7 @@ layout: default
 <main class="flex flex-col items-center justify-start w-full xl:mb-9 lg:mb-7 md:mb-5 mb-4 relative z-[60]">
   <section class="max-w-screen-2xl w-full px-3.5 md:px-4 lg:px-6 xl:px-8 flex flex-col items-center mt-8">
 
-    <h2 class="dark:text-white text-black text-2xl font-bold text-center">Scegli il tuo corso</h2>
+    <h2 class="dark:text-white text-black text-2xl font-bold text-center" data-en="Choose your course">Scegli il tuo corso</h2>
 
     <div class="grid sm:grid-cols-2 gap-5 w-full max-w-4xl mt-6">
       {% for c in site.data.corsi %}
@@ -25,12 +25,12 @@ layout: default
             {% include course-icon.html icona=corso.icona %}
           </div>
           <h3 class="dark:text-white text-black text-2xl font-bold">{{ corso.nome }}</h3>
-          <p class="text-sm dark:text-zinc-400 text-zinc-600">{{ corso.descrizione }}</p>
+          <p class="text-sm dark:text-zinc-400 text-zinc-600"{% if corso.descrizione_en %} data-en="{{ corso.descrizione_en | escape }}"{% endif %}>{{ corso.descrizione }}</p>
           <div class="flex flex-row gap-1 flex-wrap justify-center">
-            <span class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px font-semibold border border-stone-700 dark:border-stone-500">{{ n_materie }} materie</span>
+            <span class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px font-semibold border border-stone-700 dark:border-stone-500" data-en="{{ n_materie }} subjects">{{ n_materie }} materie</span>
             {% if n_extra > 0 %}<span class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px font-semibold border border-stone-700 dark:border-stone-500">{{ n_extra }} extra</span>{% endif %}
           </div>
-          <span class="dark:bg-white bg-black dark:text-zinc-900 text-zinc-100 font-bold border-0 rounded-md px-5 py-2 mt-1 transition-all duration-300 group-hover:shadow-lg dark:group-hover:shadow-zinc-700 group-hover:shadow-zinc-300">Entra</span>
+          <span class="dark:bg-white bg-black dark:text-zinc-900 text-zinc-100 font-bold border-0 rounded-md px-5 py-2 mt-1 transition-all duration-300 group-hover:shadow-lg dark:group-hover:shadow-zinc-700 group-hover:shadow-zinc-300" data-en="Enter">Entra</span>
         </a>
       {% endfor %}
     </div>

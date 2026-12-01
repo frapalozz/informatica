@@ -51,6 +51,9 @@
 
   button.addEventListener("click", function () {
     var text = labels[clicks] || "+1 monetina";
+    if (window.Lingua && window.Lingua.corrente === "en") {
+      text = labels[clicks] ? text.replace(/monet(in)?e/, "coins") : window.Lingua.t("monetina", text);
+    }
     clicks++;
 
     counterText.textContent = "x" + clicks;

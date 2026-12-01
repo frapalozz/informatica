@@ -21,7 +21,7 @@
     aoc.addEventListener("click", function (e) { if (e.target === aoc) aoc.close(); });
     var copia = $("[data-advent-copia]", aoc), codice = $("[data-advent-codice]", aoc);
     copia.addEventListener("click", function () {
-      var fatto = function () { copia.textContent = "Copiato!"; setTimeout(function () { copia.textContent = "Copia"; }, 1500); };
+      var fatto = function () { copia.textContent = t("copiato", "Copiato!"); setTimeout(function () { copia.textContent = t("copia", "Copia"); }, 1500); };
       var testo = codice.textContent.trim();
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(fatto, function () { seleziona(); });
       else seleziona();
@@ -34,15 +34,25 @@
   }
 
   /* ── Elenco materie: "Aggiornato X giorni fa" + pallino "nuovo" ── */
-  $$("[data-card]").forEach(function (card) {
-    var d = new Date(card.getAttribute("data-date") + "T00:00:00");
-    if (isNaN(d.getTime())) return;
-    var diff = Math.round((now.getTime() - (d.getTime() - 43200000)) / (1000 * 3600 * 24)) - 1;
-    var label = diff <= 0 ? "oggi" : diff === 1 ? "1 giorno fa" : diff + " giorni fa";
-    var ago = $("[data-ago]", card);
-    if (ago) ago.textContent = label;
-    if (diff <= 0) $$("[data-new]", card).forEach(function (el) { show(el); });
-  });
+  // Le frasi passano da window.Lingua (assets/js/lingua.js): si riscrivono quando cambia lingua.
+  var t = function (chiave, italiano, valori) {
+    if (window.Lingua) return window.Lingua.t(chiave, italiano, valori);
+    Object.keys(valori || {}).forEach(function (k) { italiano = italiano.split("{" + k + "}").join(valori[k]); });
+    return italiano;
+  };
+  var scriviDate = function () {
+    $$("[data-card]").forEach(function (card) {
+      var d = new Date(card.getAttribute("data-date") + "T00:00:00");
+      if (isNaN(d.getTime())) return;
+      var diff = Math.round((now.getTime() - (d.getTime() - 43200000)) / (1000 * 3600 * 24)) - 1;
+      var label = diff <= 0 ? t("oggi", "oggi") : diff === 1 ? t("ieri", "1 giorno fa") : t("giorni_fa", "{n} giorni fa", { n: diff });
+      var ago = $("[data-ago]", card);
+      if (ago) ago.textContent = label;
+      if (diff <= 0) $$("[data-new]", card).forEach(function (el) { show(el); });
+    });
+  };
+  scriviDate();
+  document.addEventListener("lingua", scriviDate);
 
   /* ── Ricerca materie ─────────────────────────────────────── */
   var grid = $("[data-cardgrid]");
@@ -111,8 +121,8 @@
       btn.classList.toggle("dark:bg-white", !btn.disabled);
       btn.classList.toggle("bg-black", !btn.disabled);
       msg.className = state === "done" ? "text-green-500" : state === "error" ? "text-red-500" : "";
-      msg.textContent = state === "done" ? (endpoint ? "Inviato!" : "Completa l’invio su GitHub")
-        : state === "error" ? "Riprova più tardi!" : "";
+      msg.textContent = state === "done" ? (endpoint ? t("inviato", "Inviato!") : t("completa_github", "Completa l’invio su GitHub"))
+        : state === "error" ? t("riprova", "Riprova più tardi!") : "";
     };
 
     form.addEventListener("submit", function (e) {
