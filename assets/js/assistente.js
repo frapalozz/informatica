@@ -676,7 +676,7 @@
   // Il cappello del cane sta sopra il suo foglio: stesse coordinate del fotogramma, si gira con lui.
   function santaDog() {
     return '<svg class="bit-dog-santa" viewBox="0 0 60 38" preserveAspectRatio="none" shape-rendering="crispEdges">' +
-      "<g>" + rects(SANTA_DOG, 3, 1) + "</g></svg>";
+      "<g>" + rects(SANTA_DOG, 6, 1) + "</g></svg>";
   }
 
   // Lo sprite del gatto serve anche alla battaglia tra cani e gatti (assets/js/battaglia.js).
