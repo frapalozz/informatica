@@ -27,10 +27,15 @@
 
 /* ── Gattino ─────────────────────────────────────────────── */
 
-/* Livello fisso grande quanto lo schermo: il gatto vicino ai bordi non allarga la pagina. */
+/* Livello grande quanto la pagina (body è position: relative) che scorre con lei: il gatto
+   si muove insieme alla pagina anche su telefono, dove lo scroll non aspetta il JavaScript.
+   overflow: hidden fa sì che il gatto vicino ai bordi non allarghi la pagina. */
 .bit-layer {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   z-index: 80;
   pointer-events: none;
