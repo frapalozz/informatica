@@ -132,3 +132,128 @@
     animation: none;
   }
 }
+
+/* ── Telecronaca, suoni, punti doppi ───────────────────────── */
+.battaglia-cronaca {
+  min-height: 1.4em;
+  margin: 4px 0 0;
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--bit-mark);
+}
+
+.battaglia-cronaca-nuova {
+  animation: battaglia-cronaca 0.35s ease-out;
+}
+
+@keyframes battaglia-cronaca {
+  from { transform: translateY(-6px) scale(1.06); opacity: 0.2; }
+  to   { transform: none; opacity: 1; }
+}
+
+.battaglia-suoni {
+  margin-top: 8px;
+  padding: 2px 10px;
+  border: 2px solid var(--bit-text);
+  border-radius: 6px;
+  background: var(--bit-bg);
+  color: var(--bit-text);
+  font-family: "VT323", ui-monospace, monospace;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--bit-border);
+}
+
+.battaglia-suoni[aria-pressed="true"] {
+  background: var(--bit-accent);
+  color: var(--bit-accent-text);
+}
+
+.battaglia-suoni:focus-visible {
+  outline: 3px solid var(--bit-mark);
+  outline-offset: 2px;
+}
+
+.battaglia-x2 {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--bit-mark);
+  color: var(--bit-accent-text);
+}
+
+.battaglia-x2[hidden] {
+  display: none;
+}
+
+/* ── Ospiti a sorpresa, palle di neve, giganti ─────────────── */
+.battaglia-oggetto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.battaglia-oggetto svg {
+  display: block;
+}
+
+.battaglia-palla-neve {
+  z-index: 9000;
+}
+
+.battaglia-boss {
+  transform-origin: 0 0;
+}
+
+/* ── Impatti: stelline e tremolio ──────────────────────────── */
+.battaglia-stella {
+  position: absolute;
+  z-index: 10001;
+  color: #facc15;
+  font-size: 16px;
+  line-height: 1;
+  text-shadow: 1px 1px 0 var(--bit-text);
+  pointer-events: none;
+  animation: battaglia-stella 0.6s ease-out forwards;
+}
+
+@keyframes battaglia-stella {
+  from { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+  to   { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(160deg); opacity: 0; }
+}
+
+.battaglia-trema {
+  animation: battaglia-trema 0.25s linear;
+}
+
+.battaglia-trema-forte {
+  animation: battaglia-trema-forte 0.45s linear;
+}
+
+@keyframes battaglia-trema {
+  0%, 100% { transform: none; }
+  25% { transform: translate(-2px, 1px); }
+  50% { transform: translate(2px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+}
+
+@keyframes battaglia-trema-forte {
+  0%, 100% { transform: none; }
+  15% { transform: translate(-5px, 2px); }
+  30% { transform: translate(5px, -3px); }
+  45% { transform: translate(-4px, -2px); }
+  60% { transform: translate(4px, 3px); }
+  80% { transform: translate(-2px, 1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battaglia-cronaca-nuova,
+  .battaglia-trema,
+  .battaglia-trema-forte,
+  .battaglia-stella {
+    animation: none;
+  }
+}

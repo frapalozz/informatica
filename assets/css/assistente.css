@@ -93,8 +93,8 @@
   display: inline;
 }
 
-.bit-cat[data-skin="witch"] .bit-hat,
-.bit-cat[data-natale] .bit-santa {
+:is(.bit-cat, .bit-fighter)[data-skin="witch"] .bit-hat,
+:is(.bit-cat, .bit-fighter)[data-natale] .bit-santa {
   display: inline;
 }
 
@@ -106,9 +106,9 @@
   height: 100%;
   overflow: visible;
 }
-.bit-cat[data-frame="sit"] .bit-dog-santa g,
-.bit-cat[data-frame="play"] .bit-dog-santa g,
-.bit-cat[data-frame="sleep"] .bit-dog-santa g {
+:is(.bit-cat, .bit-fighter)[data-frame="sit"] .bit-dog-santa g,
+:is(.bit-cat, .bit-fighter)[data-frame="play"] .bit-dog-santa g,
+:is(.bit-cat, .bit-fighter)[data-frame="sleep"] .bit-dog-santa g {
   transform: translateX(1px);
 }
 
@@ -182,7 +182,7 @@ html.bit-moneta-nascosta #btn-container {
   --bit-trim-shade: #d4d4d8;
 }
 
-.bit-cat[data-skin="witch"] {
+:is(.bit-cat, .bit-fighter)[data-skin="witch"] {
   --bit-outline: #0a0a0a;
   --bit-fur: #2e2e33;
   --bit-stripe: #26262b;
@@ -199,7 +199,7 @@ html.bit-moneta-nascosta #btn-container {
 
 @media (prefers-color-scheme: dark) {
   /* contorno chiaro, altrimenti il gatto nero sparisce sullo sfondo scuro */
-  .bit-cat[data-skin="witch"] {
+  :is(.bit-cat, .bit-fighter)[data-skin="witch"] {
     --bit-outline: #8b8494;
     --bit-fur: #35303d;
     --bit-stripe: #2c2833;
