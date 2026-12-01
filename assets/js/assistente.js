@@ -1401,8 +1401,8 @@
 
     var last = performance.now();
     function render() {
-      // s.x / s.y sono coordinate di pagina, il livello è fisso: si sottrae lo scroll.
-      cat.style.transform = "translate(" + Math.round(s.x - window.scrollX) + "px," + Math.round(s.y - H - window.scrollY) + "px)";
+      // s.x / s.y sono coordinate di pagina, come il livello (che scorre con la pagina).
+      cat.style.transform = "translate(" + Math.round(s.x) + "px," + Math.round(s.y - H) + "px)";
       cat.dataset.frame = frame;
       cat.dataset.mode = s.mode;
       cat.dataset.dir = String(s.dir);
