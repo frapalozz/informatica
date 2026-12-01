@@ -179,6 +179,7 @@ html.bit-moneta-nascosta #btn-container {
   --bit-santa: #d62828;
   --bit-santa-shade: #9e1b1b;
   --bit-trim: #fafafa;
+  --bit-trim-shade: #d4d4d8;
 }
 
 .bit-cat[data-skin="witch"] {

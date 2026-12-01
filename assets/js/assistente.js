@@ -610,8 +610,30 @@
     "ohhhhhhhhho"
   ];
   var HAT_AT = {walk1: [10, 3], walk2: [10, 3], sit: [3, 3], play: [3, 3], sleep: [10, 7], ride: [11, 1]};
-  // Cappello di Natale (1-26 dicembre): R rosso, S ombra, W bordo e pon pon. La punta cade all'indietro.
+  // Cappello di Natale (1-26 dicembre): R rosso, S ombra, W bordo e pon pon, F ombra del bordo.
+  // Per il gatto è disegnato a mezzi pixel (più dettagli) e la punta cade all'indietro;
+  // SANTA_AT è la posizione in pixel del gatto (sporge sopra lo sprite: .bit-sprite ha overflow visibile).
   var SANTA = [
+    "...........oooo.......",
+    ".........ooRRRRoo.....",
+    "........oRRRRRRRRo....",
+    ".......oRRRRRRRRRRo...",
+    "......oRRRRRRRRRRRSo..",
+    ".....oRRRoRRRRRRRRSo..",
+    "....oRRo.oRRRRRRRRRSo.",
+    "...oRRo..oRRRRRRRRRSo.",
+    "..oRo...oRRRRRRRRRRSo.",
+    ".oWWo...oRRRRRRRRRRRSo",
+    "oWWWWo.oRRRRRRRRRRRRSo",
+    "oWWWWo.oooooooooooooSo",
+    ".oWWo.oWWWWWWWWWWWWWWo",
+    "..oo.oWWFWWWWWWWWWWWFWo",
+    ".....oWFWWWWWWWWWWWWWWo",
+    "......oooooooooooooooo"
+  ];
+  var SANTA_AT = {walk1: [9, 0.5], walk2: [9, 0.5], sit: [2, 0.5], play: [2, 0.5], sleep: [9, 4.5], ride: [10, -1.5]};
+  // Il cane ha il suo, a pixel interi nel suo foglio (fotogrammi 60x38, muso a sinistra): punta a destra.
+  var SANTA_DOG = [
     "........oooo...",
     "......ooRRRRo..",
     ".....oRRRRRRRo.",
@@ -622,11 +644,7 @@
     "oWWWWoWWWWWWWWo",
     ".oWWoWWWWWWWWWo",
     "..ooooooooooooo"
-  ];
-  // Sporge sopra e a sinistra dello sprite (.bit-sprite ha overflow visibile).
-  var SANTA_AT = {walk1: [6, -2], walk2: [6, -2], sit: [-1, -2], play: [-1, -2], sleep: [6, 2], ride: [7, -2]};
-  // Lo stesso cappello per il cane, nel suo foglio (fotogrammi 60x38, muso a sinistra): punta a destra.
-  var SANTA_DOG = SANTA.map(function (r) { return r.split("").reverse().join(""); });
+  ].map(function (r) { return r.split("").reverse().join(""); });
   // Dov'è la testa in ogni posa (colonna del centro, riga della sommità): il fumetto punta lì.
   var HEAD_AT = { walk1: [15, 6], walk2: [15, 6], sit: [8, 6], play: [8, 6], sleep: [15, 10], ride: [16, 4] };
   var COLS = 22, ROWS = 18, SCALE = desktop ? 2.5 : 2.25;
@@ -636,7 +654,7 @@
     w: "var(--bit-chest)", e: "var(--bit-eye)", n: "var(--bit-nose)",
     h: "var(--bit-hat)", B: "var(--bit-band)", r: "var(--bit-band)",
     t: "var(--bit-broom)", g: "var(--bit-straw)", G: "var(--bit-straw-shade)",
-    R: "var(--bit-santa)", S: "var(--bit-santa-shade)", W: "var(--bit-trim)",
+    R: "var(--bit-santa)", S: "var(--bit-santa-shade)", W: "var(--bit-trim)", F: "var(--bit-trim-shade)",
   };
 
   function rects(rows, dx, dy) {
@@ -667,7 +685,8 @@
     Object.keys(FRAMES).forEach(function (name) {
       g += '<g class="bit-f bit-f-' + name + '">' + hitRect(FRAMES[name]) + rects(FRAMES[name], 0, 0) +
         '<g class="bit-hat">' + rects(HAT, HAT_AT[name][0], HAT_AT[name][1]) + "</g>" +
-        '<g class="bit-santa">' + rects(SANTA, SANTA_AT[name][0], SANTA_AT[name][1]) + "</g></g>";
+        '<g class="bit-santa" transform="translate(' + SANTA_AT[name][0] + " " + SANTA_AT[name][1] + ') scale(0.5)">' +
+        rects(SANTA, 0, 0) + "</g></g>";
     });
     return '<svg class="bit-sprite" viewBox="0 0 ' + COLS + " " + ROWS + '" width="' + W + '" height="' + H +
       '" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + g + "</svg>";
