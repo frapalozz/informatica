@@ -12,6 +12,27 @@
   var advent = $("[data-advent]");
   if (advent && now.getMonth() === 11 && now.getDate() < 26) show(advent, "flex");
 
+  // Il link apre un modale con il codice della leaderboard privata (_includes/advent.html).
+  var aocLink = $("[data-advent-open]"), aoc = $("#advent-dialog");
+  if (aocLink && aoc && typeof aoc.showModal === "function") {
+    aocLink.addEventListener("click", function (e) { e.preventDefault(); aoc.showModal(); });
+    $("[data-advent-close]", aoc).addEventListener("click", function () { aoc.close(); });
+    // clic sullo sfondo scuro: chiude (il contenuto riempie tutto il dialog)
+    aoc.addEventListener("click", function (e) { if (e.target === aoc) aoc.close(); });
+    var copia = $("[data-advent-copia]", aoc), codice = $("[data-advent-codice]", aoc);
+    copia.addEventListener("click", function () {
+      var fatto = function () { copia.textContent = "Copiato!"; setTimeout(function () { copia.textContent = "Copia"; }, 1500); };
+      var testo = codice.textContent.trim();
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(testo).then(fatto, function () { seleziona(); });
+      else seleziona();
+      function seleziona() {
+        var r = document.createRange(); r.selectNodeContents(codice);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        try { if (document.execCommand("copy")) fatto(); } catch (err) { /* resta selezionato: Ctrl+C */ }
+      }
+    });
+  }
+
   /* ── Elenco materie: "Aggiornato X giorni fa" + pallino "nuovo" ── */
   $$("[data-card]").forEach(function (card) {
     var d = new Date(card.getAttribute("data-date") + "T00:00:00");

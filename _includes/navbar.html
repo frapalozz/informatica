@@ -2,8 +2,9 @@
 
   {% if site.advent_of_code %}
   <div data-advent class="hidden w-screen bg-transparent mt-1 items-center justify-center absolute">
-    <a target="_blank" rel="noopener" href="https://adventofcode.com/" class="text-blue-400">❄️Advent Of Code❄️</a>
+    <a target="_blank" rel="noopener" href="https://adventofcode.com/" class="text-blue-400"{% if site.advent_of_code_leaderboard %} data-advent-open aria-haspopup="dialog"{% endif %}>❄️Advent Of Code❄️</a>
   </div>
+  {% if site.advent_of_code_leaderboard %}{% include advent.html %}{% endif %}
   {% endif %}
 
   <nav class="flex flex-row justify-between items-center w-full h-full xl:mt-9 lg:mt-7 md:mt-5 mt-5">
