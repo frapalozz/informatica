@@ -140,7 +140,30 @@
         anno: $("#anno").value,
         links: $("#links").value,
         altro: $("#altro").value,
-        autore: $("#autore") ? $("#autore").value.trim() : ""
+        autore: $("#autore") ? $("#autore").value.trim() : "",
+        sito: $("#sito") ? $("#sito").value : ""
+      };
+
+      // Senza invio diretto (o se il Worker non è configurato): si apre la issue su GitHub.
+      // dopoRisposta: dopo una fetch il browser può bloccare window.open, quindi si mostra un link da cliccare.
+      var suGitHub = function (dopoRisposta) {
+        var body = "**Corso:** " + data.corso + "\n\n**Anno:** " + data.anno + "\n\n**Links:**\n" + data.links +
+          (data.altro ? "\n\n**Altre informazioni:**\n" + data.altro : "") +
+          (data.autore ? "\n\n**Da ringraziare come:** " + data.autore : "");
+        var url = "https://github.com/" + repo + "/issues/new?title=" +
+          encodeURIComponent("Nuova risorsa: " + data.name) + "&body=" + encodeURIComponent(body);
+        endpoint = "";
+        if (dopoRisposta) {
+          setState("done");
+          msg.textContent = "";
+          var a = document.createElement("a");
+          a.href = url; a.target = "_blank"; a.rel = "noopener"; a.className = "underline";
+          a.textContent = "Completa l’invio su GitHub →";
+          msg.appendChild(a);
+          return;
+        }
+        window.open(url, "_blank", "noopener");
+        setState("done");
       };
 
       if (endpoint) {
@@ -150,16 +173,15 @@
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify(data)
         })
-          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); setState("done"); })
+          .then(function (r) {
+            if (r.status === 503 && repo) { suGitHub(true); return; } // Worker senza token
+            if (r.status === 429) { setState("error"); msg.textContent = "Aspetta qualche secondo e riprova."; return; }
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            setState("done");
+          })
           .catch(function (err) { console.error(err); setState("error"); });
       } else if (repo) {
-        var body = "**Corso:** " + data.corso + "\n\n**Anno:** " + data.anno + "\n\n**Links:**\n" + data.links +
-          (data.altro ? "\n\n**Altre informazioni:**\n" + data.altro : "") +
-          (data.autore ? "\n\n**Da ringraziare come:** " + data.autore : "");
-        var url = "https://github.com/" + repo + "/issues/new?title=" +
-          encodeURIComponent("Nuova risorsa: " + data.name) + "&body=" + encodeURIComponent(body);
-        window.open(url, "_blank", "noopener");
-        setState("done");
+        suGitHub();
       } else {
         setState("error");
       }

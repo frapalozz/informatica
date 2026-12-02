@@ -276,20 +276,27 @@ Il tab **Extra** compare sempre. Ogni anno elencato richiede il file `<corso>/<N
 
 ## Il form "Aggiungi risorsa" (per i visitatori)
 
-Nella pagina `/risorsa/` i visitatori compilano: titolo della risorsa, **corso**, anno, link e altre informazioni.
+Nella pagina `/risorsa/` i visitatori compilano: titolo della risorsa, **corso**, anno, link, il proprio nome (facoltativo, per ringraziarli) e altre informazioni.
 
-Essendo il sito statico non può salvare i dati da solo (la versione Next.js li scriveva su Notion tramite un server). Ci sono due modalità, scelte in `_config.yml`:
+**Inviti a contribuire.** Nella pagina di ogni materia:
+- una voce senza link (materiale, registrazioni, prove con `url: ""` o assenti) mostra "mancante · Ce l'hai? Aggiungila";
+- in fondo c'è il riquadro "Hai materiale per questa materia?" (`_includes/contribuisci.html`) con **Aggiungi materiale** e **Segnala un link rotto**.
+
+Tutti portano al form già compilato (`/risorsa/?materia=…&corso=…&anno=…&cosa=…&segnala=1`). Per ringraziare chi ha contribuito aggiungi nella materia `grazie: ["Nome", "Altro nome"]`: i nomi compaiono nel riquadro.
+
+**Dove arrivano i dati** (`_config.yml`):
 
 ```yaml
 risorsa:
-  endpoint: ""                       # opzione 1
-  github_repo: "utente/repository"   # opzione 2
+  endpoint: "/api/risorsa"           # il Worker di Cloudflare apre la issue (consigliato)
+  github_repo: "frapalozz/informatica"
 ```
 
-1. **Endpoint esterno** (consigliato se vuoi ricevere le segnalazioni via email o in un database): crea un form su un servizio come [Formspree](https://formspree.io), copia l'URL (`https://formspree.io/f/xxxxxxx`) in `endpoint`. Il form invia un JSON con i campi `name`, `corso`, `anno`, `links`, `altro`.
-2. **Issue GitHub** (se `endpoint` è vuoto): il form apre una nuova issue **precompilata** nel repository indicato in `github_repo`. Il visitatore deve avere un account GitHub e premere "Submit new issue".
+1. **Worker** (`endpoint: "/api/risorsa"`): il form manda un JSON (`name`, `corso`, `anno`, `links`, `altro`, `autore`) al Worker (`cloudflare/worker.js`), che apre la issue su GitHub con il suo token. **Il visitatore non ha bisogno di un account.** Serve il segreto `GITHUB_TOKEN` nel Worker (vedi `cloudflare/README.md`); finché manca, il form torna al punto 3.
+2. **Endpoint esterno**: in `endpoint` l'URL di un servizio come [Formspree](https://formspree.io); riceve lo stesso JSON.
+3. **Issue GitHub** (se `endpoint` è vuoto, o se il Worker non ha il token): il form prepara una issue **precompilata** in `github_repo`; il visitatore deve avere un account GitHub e premere "Submit new issue".
 
-Se entrambi sono vuoti il form mostra "Riprova più tardi!".
+Contro lo spam il Worker accetta solo richieste dal sito, ignora i bot che compilano il campo nascosto `sito`, limita la lunghezza dei testi e accetta un invio ogni 30 secondi per indirizzo IP.
 
 ---
 

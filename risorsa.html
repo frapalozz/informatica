@@ -44,6 +44,9 @@ permalink: /risorsa/
         <input class="font-normal px-4 py-2 rounded text-sm dark:bg-black bg-white border dark:border-white/20 border-black/20" type="text" name="Autore" placeholder="Nome o nickname" id="autore" maxlength="40">
       </label>
 
+      <!-- campo trappola per i bot: le persone non lo vedono e non lo compilano -->
+      <input type="text" name="sito" id="sito" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
       <label class="flex flex-col justify-center gap-1 font-medium" for="altro">
         Altre informazioni
         <textarea class="border dark:border-white/20 border-black/20 dark:bg-black bg-white px-4 py-2 text-sm rounded font-normal" name="Altro" id="altro"></textarea>

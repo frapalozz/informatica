@@ -353,9 +353,58 @@ function battaglia(request, url, env) {
   return new Response(null, { status: 302, headers: { Location: url.origin + "/battaglia/", "Cache-Control": "no-store", "X-Battaglia": daSito ? "referer" : "noreferrer" } });
 }
 
+// ── Form "Aggiungi risorsa" senza account GitHub ───────────────────────────────
+// POST /api/risorsa con il JSON del form (assets/js/main.js): il Worker apre la issue su GitHub
+// con il suo token. Segreto GITHUB_TOKEN nelle impostazioni del Worker: token "fine-grained"
+// con accesso solo a questo repository e permesso Issues: Read and write. Senza token risponde
+// 503 e il form torna ad aprire la issue su GitHub. Contro lo spam: stessa origine, campo
+// nascosto "sito" che le persone non compilano, testi corti, un invio ogni 30 secondi per IP.
+const REPO = "frapalozz/informatica";
+async function nuovaRisorsa(request, env) {
+  const json = (dati, status) => new Response(JSON.stringify(dati), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  if (request.method !== "POST") return json({ errore: "Usa POST" }, 405);
+  if (!env.GITHUB_TOKEN) return json({ errore: "Invio diretto non configurato" }, 503);
+  const origine = request.headers.get("Origin");
+  if (origine && origine !== HOST) return json({ errore: "Origine non valida" }, 403);
+  let d;
+  try { d = await request.json(); } catch (e) { return json({ errore: "JSON non valido" }, 400); }
+  if (d.sito) return json({ ok: true }, 201); // il campo trappola è pieno: un bot, si fa finta di niente
+  const campo = (v, max) => String(v || "").replace(/\r/g, "").trim().slice(0, max);
+  const nome = campo(d.name, 120), links = campo(d.links, 2000);
+  if (!nome || !links) return json({ errore: "Mancano titolo o link" }, 400);
+
+  // Un invio ogni 30 secondi per indirizzo IP (nella cache del Worker, senza database).
+  const ip = request.headers.get("CF-Connecting-IP") || "?";
+  const chiave = new Request(HOST + "/__limite-risorsa/" + encodeURIComponent(ip));
+  if (await caches.default.match(chiave)) return json({ errore: "Aspetta un attimo prima di inviare di nuovo" }, 429);
+  await caches.default.put(chiave, new Response("1", { headers: { "Cache-Control": "max-age=30" } }));
+
+  const corpo = [
+    `**Corso:** ${campo(d.corso, 60)}`,
+    `**Anno:** ${campo(d.anno, 20)}`,
+    `**Links:**\n${links}`,
+    d.altro ? `**Altre informazioni:**\n${campo(d.altro, 2000)}` : "",
+    d.autore ? `**Da ringraziare come:** ${campo(d.autore, 40)}` : "",
+    "_Inviato dal form del sito._",
+  ].filter(Boolean).join("\n\n");
+  const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+      "User-Agent": "informatica-palozz-worker",
+    },
+    body: JSON.stringify({ title: `Nuova risorsa: ${nome}`, body: corpo }),
+  });
+  if (!r.ok) return json({ errore: "GitHub non ha accettato la richiesta" }, 502);
+  return json({ ok: true }, 201);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/risorsa") return nuovaRisorsa(request, env);
     if ((request.method === "GET" || request.method === "HEAD") && (eTerminale(request.headers) || url.pathname === "/_t" || url.pathname === "/terminale.ps1")) {
       const t = await terminale(request, url);
       if (t) return t;
