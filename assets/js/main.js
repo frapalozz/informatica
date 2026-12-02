@@ -102,6 +102,23 @@
     var spinner = $("#spinner", form);
     var msg = $("#message", form);
 
+    // Arrivando da una materia (?materia=...&corso=...&anno=...&cosa=...&segnala=1) il form è già compilato.
+    var q = new URLSearchParams(window.location.search);
+    var materia = q.get("materia");
+    if (materia) {
+      var cosa = q.get("cosa"), segnala = q.get("segnala") === "1";
+      $("#name").value = segnala ? "Link rotto: " + materia : (cosa ? cosa + " – " : "") + materia;
+      var selCorso = $("#corso"), selAnno = $("#anno");
+      Array.prototype.forEach.call(selCorso.options, function (o) { if (o.value === q.get("corso")) selCorso.value = o.value; });
+      var anno = q.get("anno");
+      selAnno.value = anno === "extra" ? "Extra" : anno + " Anno";
+      if (segnala) {
+        $("[data-risorsa-titolo]").textContent = "Segnala un link rotto";
+        $("#links").placeholder = "Quale link non funziona? Se hai quello giusto, incollalo qui";
+      }
+      $(cosa || segnala ? "#links" : "#name").focus();
+    }
+
     var setState = function (state) {
       spinner.classList.toggle("hidden", state !== "loading");
       spinner.classList.toggle("inline", state === "loading");
@@ -111,7 +128,7 @@
       btn.classList.toggle("dark:bg-white", !btn.disabled);
       btn.classList.toggle("bg-black", !btn.disabled);
       msg.className = state === "done" ? "text-green-500" : state === "error" ? "text-red-500" : "";
-      msg.textContent = state === "done" ? (endpoint ? "Inviato!" : "Completa l’invio su GitHub")
+      msg.textContent = state === "done" ? (endpoint ? "Inviato, grazie! 🙌 Lo aggiungiamo appena possibile." : "Completa l’invio su GitHub")
         : state === "error" ? "Riprova più tardi!" : "";
     };
 
@@ -122,7 +139,8 @@
         corso: $("#corso").value,
         anno: $("#anno").value,
         links: $("#links").value,
-        altro: $("#altro").value
+        altro: $("#altro").value,
+        autore: $("#autore") ? $("#autore").value.trim() : ""
       };
 
       if (endpoint) {
@@ -136,7 +154,8 @@
           .catch(function (err) { console.error(err); setState("error"); });
       } else if (repo) {
         var body = "**Corso:** " + data.corso + "\n\n**Anno:** " + data.anno + "\n\n**Links:**\n" + data.links +
-          (data.altro ? "\n\n**Altre informazioni:**\n" + data.altro : "");
+          (data.altro ? "\n\n**Altre informazioni:**\n" + data.altro : "") +
+          (data.autore ? "\n\n**Da ringraziare come:** " + data.autore : "");
         var url = "https://github.com/" + repo + "/issues/new?title=" +
           encodeURIComponent("Nuova risorsa: " + data.name) + "&body=" + encodeURIComponent(body);
         window.open(url, "_blank", "noopener");

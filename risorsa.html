@@ -5,7 +5,7 @@ permalink: /risorsa/
 ---
 <main class="flex flex-col items-center justify-center w-full dark:text-white text-black mt-10">
   <section class="max-w-screen-2xl w-full center px-3.5 md:px-4 lg:px-6 xl:px-8 flex flex-col justify-start items-center mt-5 mb-5 relative z-[60]">
-    <h1 class="text-center text-4xl font-bold">Nuova Risorsa</h1>
+    <h1 class="text-center text-4xl font-bold" data-risorsa-titolo>Nuova Risorsa</h1>
     <p class="w-full sm:w-[500px] text-center text-sm">Per aggiungere un file bisogna creare una cartella Google drive (con accesso pubblico) e inserire il link nel campo <span class="underline">Links risorsa</span></p>
 
     <form id="risorsa-form" data-endpoint="{{ site.risorsa.endpoint }}" data-repo="{{ site.risorsa.github_repo }}" class="flex flex-col gap-3 mt-5 justify-center w-full sm:w-[500px]">
@@ -37,6 +37,11 @@ permalink: /risorsa/
       <label class="flex flex-col justify-center gap-1 font-medium" for="links">
         Links risorsa
         <textarea class="dark:bg-black bg-white border dark:border-white/20 border-black/20 px-4 py-2 text-sm rounded font-normal" name="Links" id="links" placeholder="esempio.com" required></textarea>
+      </label>
+
+      <label class="flex flex-col justify-center gap-1 font-medium" for="autore">
+        Il tuo nome <span class="font-normal text-sm">(facoltativo: per ringraziarti nella pagina della materia)</span>
+        <input class="font-normal px-4 py-2 rounded text-sm dark:bg-black bg-white border dark:border-white/20 border-black/20" type="text" name="Autore" placeholder="Nome o nickname" id="autore" maxlength="40">
       </label>
 
       <label class="flex flex-col justify-center gap-1 font-medium" for="altro">
