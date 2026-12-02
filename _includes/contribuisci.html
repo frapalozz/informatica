@@ -1,33 +1,23 @@
 {%- comment -%}
   In fondo alla pagina di una materia: chi ha contribuito (grazie: nel front matter)
   e i pulsanti per aggiungere materiale o segnalare un link rotto. Portano al form
-  /risorsa/ già compilato con materia, corso e anno. CSS qui: niente Tailwind nuovo.
+  /risorsa/ già compilato con materia, corso e anno. Stesso stile delle card dei corsi.
 {%- endcomment -%}
 {%- assign corso_nome = site.data.corsi[page.percorso].nome | default: page.percorso -%}
-{%- capture base_q -%}materia={{ page.title | url_encode }}&corso={{ corso_nome | url_encode }}&anno={{ page.anno | url_encode }}{%- endcapture -%}
-<style>
-  .contribuisci { width: 100%; margin-top: 28px; padding: 18px 20px; border: 2px dashed rgba(161,161,170,.55); border-radius: 12px; }
-  .contribuisci h2 { font-size: 1.05rem; font-weight: 700; }
-  .contribuisci p { margin-top: 4px; font-size: .875rem; opacity: .75; }
-  .contribuisci-grazie { margin-top: 10px !important; opacity: 1 !important; }
-  .contribuisci-grazie span { display: inline-block; margin: 4px 6px 0 0; padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(161,161,170,.6); font-size: .8rem; font-weight: 600; }
-  .contribuisci-azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-  .contribuisci-azioni a { padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: .9rem; text-decoration: none; }
-  .contribuisci-primario { background: #22c55e; color: #052e16; }
-  .contribuisci-primario:hover { background: #4ade80; }
-  .contribuisci-secondario { border: 2px solid rgba(161,161,170,.6); }
-  .contribuisci-secondario:hover { border-color: currentColor; }
-  .riga-manca { color: #f59e0b; font-weight: 600; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
-  .riga-manca:hover { color: #fbbf24; }
-</style>
-<div class="contribuisci dark:text-white text-black" data-bit-voce="contribuisci">
-  <h2>Hai materiale per {{ page.title }}?</h2>
-  <p>Appunti, esercizi, prove d'esame, registrazioni: bastano due minuti e non serve nessun account.</p>
+{%- capture base_q -%}materia={{ page.title | url_encode }}&amp;corso={{ corso_nome | url_encode }}&amp;anno={{ page.anno | url_encode }}{%- endcapture -%}
+<div class="w-full mt-8 flex flex-col items-start gap-3 px-6 py-10 border-2 dark:border-zinc-700 border-zinc-400 rounded-lg dark:bg-zinc-900/20 bg-zinc-200/20 backdrop-blur-sm" data-bit-voce="contribuisci">
+  <p class="dark:text-white text-black font-semibold text-lg cursor-default">Hai materiale per questa materia?</p>
+  <p class="text-sm dark:text-zinc-400 text-zinc-600 cursor-default">Appunti, esercizi, prove d'esame, registrazioni: bastano due minuti e non serve nessun account.</p>
   {%- if page.grazie and page.grazie.size > 0 %}
-  <p class="contribuisci-grazie">Grazie a chi ha contribuito: {% for g in page.grazie %}<span>{{ g }}</span>{% endfor %}</p>
+  <div class="flex flex-row flex-wrap items-center gap-1 mt-1">
+    <span class="dark:text-white/65 text-black/70 text-xs">Grazie a</span>
+    {%- for g in page.grazie %}
+    <span class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px text-center font-semibold border border-stone-700 dark:border-stone-500">{{ g }}</span>
+    {%- endfor %}
+  </div>
   {%- endif %}
-  <div class="contribuisci-azioni">
-    <a class="contribuisci-primario" href="{{ '/risorsa/' | relative_url }}?{{ base_q }}">+ Aggiungi materiale</a>
-    <a class="contribuisci-secondario" href="{{ '/risorsa/' | relative_url }}?{{ base_q }}&amp;segnala=1">Segnala un link rotto</a>
+  <div class="flex flex-row flex-wrap gap-3 mt-2">
+    <a href="{{ '/risorsa/' | relative_url }}?{{ base_q }}" class="dark:bg-white bg-black px-5 py-2 dark:text-zinc-900 text-zinc-100 font-bold border-2 border-transparent rounded-md">Aggiungi materiale</a>
+    <a href="{{ '/risorsa/' | relative_url }}?{{ base_q }}&amp;segnala=1" class="px-5 py-2 dark:text-white text-black font-bold border-2 dark:border-zinc-700 border-zinc-400 dark:hover:border-zinc-500 hover:border-zinc-600 transition-all duration-300 rounded-md">Segnala un link rotto</a>
   </div>
 </div>

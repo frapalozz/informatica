@@ -6,6 +6,9 @@
   {% include res-link.html url=include.voce.url label=include.voce.label class="font-medium text-lg dark:text-white/65 text-black/65" %}
   {%- else %}
   {%- assign corso_nome = site.data.corsi[page.percorso].nome | default: page.percorso %}
-  <a class="riga-manca" href="{{ '/risorsa/' | relative_url }}?materia={{ page.title | url_encode }}&amp;corso={{ corso_nome | url_encode }}&amp;anno={{ page.anno | url_encode }}&amp;cosa={{ include.titolo | url_encode }}">Manca: ce l'hai tu? →</a>
+  <a href="{{ '/risorsa/' | relative_url }}?materia={{ page.title | url_encode }}&amp;corso={{ corso_nome | url_encode }}&amp;anno={{ page.anno | url_encode }}&amp;cosa={{ include.titolo | url_encode }}" class="flex flex-row items-center gap-2">
+    <span class="text-stone-700 dark:text-stone-500 text-xs rounded-full px-2 py-px font-semibold border border-stone-700 dark:border-stone-500">mancante</span>
+    <span class="font-medium text-lg dark:text-white/65 text-black/65 underline">Ce l'hai? Aggiungila</span>
+  </a>
   {%- endif %}
 </div>
