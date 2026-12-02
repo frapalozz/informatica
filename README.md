@@ -14,19 +14,20 @@ La home permette di scegliere il corso (**Informatica** o **Computer Science**).
 2. [Struttura degli URL](#struttura-degli-url)
 3. [Sviluppo in locale](#sviluppo-in-locale)
 4. [Aggiungere o modificare una materia](#aggiungere-o-modificare-una-materia)
-5. [Aggiungere una risorsa a una materia](#aggiungere-una-risorsa-a-una-materia)
-6. [Aggiungere un elemento Extra](#aggiungere-un-elemento-extra)
-7. [Aggiungere un nuovo corso](#aggiungere-un-nuovo-corso)
-8. [Cambiare gli anni di un corso](#cambiare-gli-anni-di-un-corso)
-9. [Il form "Aggiungi risorsa" (per i visitatori)](#il-form-aggiungi-risorsa-per-i-visitatori)
-10. [Configurazione del sito](#configurazione-del-sito)
-11. [Bit, l'assistente del sito](#bit-lassistente-del-sito)
-12. [Il terminale](#il-terminale)
-13. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
-14. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
-15. [Vecchi URL e redirect](#vecchi-url-e-redirect)
-16. [Risoluzione dei problemi](#risoluzione-dei-problemi)
-17. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
+5. [Modificare dal browser con Pages CMS](#modificare-dal-browser-con-pages-cms)
+6. [Aggiungere una risorsa a una materia](#aggiungere-una-risorsa-a-una-materia)
+7. [Aggiungere un elemento Extra](#aggiungere-un-elemento-extra)
+8. [Aggiungere un nuovo corso](#aggiungere-un-nuovo-corso)
+9. [Cambiare gli anni di un corso](#cambiare-gli-anni-di-un-corso)
+10. [Il form "Aggiungi risorsa" (per i visitatori)](#il-form-aggiungi-risorsa-per-i-visitatori)
+11. [Configurazione del sito](#configurazione-del-sito)
+12. [Bit, l'assistente del sito](#bit-lassistente-del-sito)
+13. [Il terminale](#il-terminale)
+14. [Stile e CSS (Tailwind)](#stile-e-css-tailwind)
+15. [Pubblicare su GitHub Pages](#pubblicare-su-github-pages)
+16. [Vecchi URL e redirect](#vecchi-url-e-redirect)
+17. [Risoluzione dei problemi](#risoluzione-dei-problemi)
+18. [Differenze rispetto alla versione Next.js](#differenze-rispetto-alla-versione-nextjs)
 
 ---
 
@@ -181,6 +182,24 @@ Note sui campi:
 - `corso` (etichette sulla card) **non** è il corso di laurea: quello è `percorso`.
 
 Per **modificare** una materia basta aprire il suo file e cambiare i campi. Per **eliminarla**, cancella il file.
+
+---
+
+## Modificare dal browser con Pages CMS
+
+Materie, prove passate e corsi si possono modificare anche da un'interfaccia web, senza scrivere YAML: [Pages CMS](https://app.pagescms.org). La configurazione è in `.pages.yml`.
+
+1. Apri https://app.pagescms.org, entra con GitHub e scegli `frapalozz/informatica` (branch `main`).
+2. **Materie → Informatica / Computer Science**: apri una materia, modifica i campi e salva. Ogni salvataggio è un commit su `main` e va online dopo la build di GitHub Pages.
+3. **Prove passate**: aggiungi una prova e carica il PDF o l'immagine, che finisce in `assets/prove/`.
+4. **Corsi di laurea**: modifica diretta di `_data/corsi.yml`.
+
+Note:
+- Si possono invitare collaboratori per email dalle impostazioni del progetto su Pages CMS, anche senza account GitHub. I commit risultano a nome di chi modifica.
+- I campi tecnici (`permalink`, `percorso`, `redirect_from`, `descrizione_en`) non compaiono nel modulo e restano invariati (`content.merge: true`).
+- Al primo salvataggio il file viene riformattato (stringhe senza virgolette, liste a blocchi, `aggiornamento` come data): il contenuto non cambia.
+- Creare, rinominare ed eliminare materie da Pages CMS è disattivato: per una nuova materia segui la sezione sotto.
+- Se aggiungi un campo alle materie, aggiungilo anche in `.pages.yml`.
 
 ---
 

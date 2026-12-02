@@ -1,6 +1,6 @@
 # Configurazione di Pages CMS (https://app.pagescms.org).
 # Permette di modificare materie e prove passate da un'interfaccia web,
-# senza toccare a mano il front matter. Vedi README, sezione "Pages CMS".
+# senza toccare a mano il front matter. Vedi README, sezione "Modificare dal browser con Pages CMS".
 
 settings:
   content:
