@@ -1,0 +1,150 @@
+# Configurazione di Pages CMS (https://app.pagescms.org).
+# Permette di modificare materie e prove passate da un'interfaccia web,
+# senza toccare a mano il front matter. Vedi README, sezione "Pages CMS".
+
+settings:
+  content:
+    # Aggiorna solo i campi descritti qui sotto e lascia intatti gli altri
+    # (permalink, percorso, redirect_from, descrizione_en, ...).
+    merge: true
+  commit:
+    identity: user
+    templates:
+      update: "Aggiorna {filename} (via Pages CMS)"
+      create: "Aggiungi {filename} (via Pages CMS)"
+
+media:
+  - name: prove
+    label: File delle prove
+    input: assets/prove
+    output: /assets/prove
+
+content:
+  - name: materie
+    label: Materie
+    type: group
+    items:
+      - name: materie-informatica
+        label: Informatica
+        type: collection
+        path: _materie/informatica
+        format: yaml-frontmatter
+        operations: { create: false, rename: false, delete: false }
+        view: &vista
+          fields: [title, anno, semestre, aggiornamento]
+          primary: title
+          sort: [ordine, title, aggiornamento]
+          default: { sort: ordine, order: asc }
+        fields: &campi
+          - name: title
+            label: Nome della materia
+            type: string
+            required: true
+          - name: anno
+            label: Anno
+            type: select
+            options:
+              values:
+                - { value: "1", label: "1° anno" }
+                - { value: "2", label: "2° anno" }
+                - { value: "3", label: "3° anno" }
+                - { value: "extra", label: "Extra" }
+          - name: semestre
+            label: Semestre
+            type: select
+            options:
+              values:
+                - { value: "1", label: "1° semestre" }
+                - { value: "2", label: "2° semestre" }
+                - { value: "extra", label: "Extra" }
+          - name: ordine
+            label: Ordine nella griglia
+            description: Numero più basso = più in alto.
+            type: number
+          - name: aggiornamento
+            label: Ultimo aggiornamento
+            description: Metti la data di oggi quando modifichi la materia.
+            type: date
+            options: { format: yyyy-MM-dd }
+          - name: immagine
+            label: Immagine della card (URL)
+            type: string
+          - name: corso
+            label: Badge sotto il titolo
+            type: string
+            list: true
+          - name: descrizione
+            label: Descrizione
+            type: text
+          - name: webex
+            label: Link Webex (per gli extra, link alla risorsa)
+            type: string
+          - name: materiale
+            label: Materiale didattico
+            type: object
+            fields: &link
+              - { name: url, label: Link, type: string }
+              - { name: label, label: "Etichetta (es. Moodle, Classroom)", type: string }
+          - name: registrazioni
+            label: Registrazioni
+            type: object
+            fields: *link
+          - name: prove
+            label: Prove passate
+            description: "Di solito /<corso>/<Nome_File>/prove/ con etichetta Repo."
+            type: object
+            fields: *link
+          - name: extra
+            label: Altre risorse (pulsante "altro")
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{nome} · {label}" }
+            fields:
+              - { name: nome, label: Nome, type: string }
+              - { name: label, label: "Etichetta (es. Notion, pdf, Amazon)", type: string }
+              - { name: url, label: Link, type: string }
+          - name: grazie
+            label: Da ringraziare
+            description: Chi ha contribuito con materiale.
+            type: string
+            list: true
+      - name: materie-computer-science
+        label: Computer Science
+        type: collection
+        path: _materie/computer-science
+        format: yaml-frontmatter
+        operations: { create: false, rename: false, delete: false }
+        view: *vista
+        fields: *campi
+
+  - name: prove-passate
+    label: Prove passate
+    type: collection
+    path: prove
+    format: yaml-frontmatter
+    operations: { create: false, rename: false, delete: false }
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+      - name: prove
+        label: Prove
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{nome}" }
+        fields:
+          - { name: nome, label: "Nome (es. data della prova)", type: string }
+          - { name: label, label: "Tipo (PDF, Immagine)", type: string }
+          - name: url
+            label: File
+            type: file
+            options: { media: prove }
+
+  - name: corsi
+    label: Corsi di laurea
+    type: file
+    path: _data/corsi.yml
+    operations: { delete: false }
