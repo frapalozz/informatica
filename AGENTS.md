@@ -60,6 +60,7 @@ extra:                                              # facoltativo: risorse nel p
     label: "Notion"
     url: "https://..."
 redirect_from: ["/vecchio-url/"]                    # facoltativo, solo per vecchi URL
+grazie: ["Nome", "Altro nome"]                    # facoltativo: chi ha contribuito, mostrato nel riquadro "Hai materiale?"
 ---
 ```
 

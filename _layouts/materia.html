@@ -23,16 +23,13 @@ layout: default
       {% endif %}
 
       {% unless is_extra %}
-        {% if page.materiale %}
-          {% include materia-row.html titolo="Materiale didattico" voce=page.materiale id="materiale" %}
-        {% endif %}
-        {% if page.registrazioni %}
-          {% include materia-row.html titolo="Registrazioni" voce=page.registrazioni id="registrazioni" %}
-        {% endif %}
-        {% if page.prove %}
-          {% include materia-row.html titolo="Prove passate" voce=page.prove id="prove" %}
-        {% endif %}
+        {%- comment -%} Se manca una voce, al suo posto: "Manca: ce l'hai tu?" (porta al form già compilato) {%- endcomment -%}
+        {% include materia-row.html titolo="Materiale didattico" voce=page.materiale id="materiale" %}
+        {% include materia-row.html titolo="Registrazioni" voce=page.registrazioni id="registrazioni" %}
+        {% include materia-row.html titolo="Prove passate" voce=page.prove id="prove" %}
       {% endunless %}
+
+      {% include contribuisci.html %}
     </div>
   </div>
 

@@ -73,7 +73,7 @@ battaglia:
 #    invia i dati in JSON a quell'indirizzo.
 # 2) Senza `endpoint` il form apre una nuova issue precompilata su `github_repo`.
 risorsa:
-  endpoint: ""
+  endpoint: "/api/risorsa"   # il Worker di Cloudflare apre la issue (cloudflare/worker.js); senza token torna a GitHub
   github_repo: "frapalozz/informatica"
 
 # Avviso di cambio dominio (facoltativo): se il sito viene aperto da `old_origin`
