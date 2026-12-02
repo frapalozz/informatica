@@ -390,14 +390,15 @@ async function nuovaRisorsa(request, env) {
   const r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Authorization: `Bearer ${env.GITHUB_TOKEN.trim()}`,
       Accept: "application/vnd.github+json",
       "Content-Type": "application/json",
       "User-Agent": "informatica-palozz-worker",
     },
     body: JSON.stringify({ title: `Nuova risorsa: ${nome}`, body: corpo }),
   });
-  if (!r.ok) return json({ errore: "GitHub non ha accettato la richiesta" }, 502);
+  // Il motivo di GitHub (es. 401 token non valido, 403 permessi, 404 repository non accessibile) aiuta a capire cosa sistemare.
+  if (!r.ok) return json({ errore: "GitHub non ha accettato la richiesta", github: r.status, dettaglio: (await r.json().catch(() => ({}))).message || "" }, 502);
   return json({ ok: true }, 201);
 }
 
