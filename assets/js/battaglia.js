@@ -6,7 +6,8 @@
 
    Durante la partita: eventi a sorpresa (aspirapolvere, postino, topo, pallina), Bit e Buddy
    giganti che raddoppiano i punti, telecronaca, tremolio e stelline, suoni 8-bit (spenti
-   finché non si accendono). A dicembre palle di neve con il cappello di Natale, ad Halloween
+   finché non si accendono). Sullo sfondo una fattoria in pixel art (assets/js/paesaggio.js):
+   si combatte sul prato, sotto la staccionata. A dicembre palle di neve con il cappello di Natale, ad Halloween
    i gatti volano sulle scope. Con "riduci movimento" resta una scena ferma. */
 (function () {
   "use strict";
@@ -76,6 +77,13 @@
     return m === 11 && g <= 26 ? "natale" : "";
   })();
   var natale = stagione === "natale", strega = stagione === "strega";
+
+  // ── Paesaggio (assets/js/paesaggio.js): il cielo occupa la parte alta, si combatte sul prato ──
+  var ORIZZONTE = 0.3;
+  if (window.BattagliaPaesaggio) window.BattagliaPaesaggio(arena, { orizzonte: ORIZZONTE, stagione: stagione });
+  else ORIZZONTE = 0;
+  // y minima per chi cammina: i piedi restano sotto la staccionata
+  function terra(box, h) { return Math.max(0, box.height * ORIZZONTE - (h || H) * 0.45); }
 
   // ── Telecronaca ─────────────────────────────────────────────
   var FRASI = {
@@ -234,7 +242,7 @@
       nome: opts.boss ? (team === "gatto" ? "Bit" : "Buddy") : NOMI[team][nomiUsati[team]++ % NOMI[team].length],
       x: opts.boss ? (team === "gatto" ? -W * size : box.width) :
         team === "gatto" ? rand(0, box.width * 0.3) : rand(box.width * 0.7 - W, box.width - W),
-      y: opts.boss ? rand(H, Math.max(H, box.height - H * size)) : rand(0, Math.max(0, box.height - H)),
+      y: opts.boss ? rand(terra(box, H * size), Math.max(terra(box, H * size), box.height - H * size)) : rand(terra(box), Math.max(terra(box), box.height - H)),
       speed: opts.boss ? 75 : rand(60, 110),
       stunned: 0, hop: 0, hopT: 0, target: null, step: rand(0, 300), cool: rand(0.5, 2)
     };
@@ -405,7 +413,7 @@
     arena.appendChild(el);
     evento = {
       def: e, el: el, w: w, h: h, dir: dir, t: 0,
-      x: dir > 0 ? -w : box.width, y: rand(h, Math.max(h, box.height - h)), y0: 0
+      x: dir > 0 ? -w : box.width, y: rand(Math.max(h, terra(box, h)), Math.max(h, terra(box, h), box.height - h)), y0: 0
     };
     evento.y0 = evento.y;
     cronaca(e.frase, true);
@@ -417,7 +425,7 @@
     e.x += e.dir * e.def.velocita * dt;
     if (e.def.tipo === "topo") e.y = e.y0 + Math.sin(e.t * 7) * 30;
     var salto = e.def.tipo === "pallina" ? Math.abs(Math.sin(e.t * 6)) * 40 : 0;
-    e.y = Math.max(0, Math.min(box.height - e.h, e.y));
+    e.y = Math.max(terra(box, e.h), Math.min(box.height - e.h, e.y));
     e.el.style.transform = "translate3d(" + e.x.toFixed(1) + "px," + (e.y - salto).toFixed(1) + "px,0)" + (e.dir < 0 ? " scaleX(-1)" : "");
     e.el.style.zIndex = String(Math.round(e.y + e.h));
     if (e.x < -e.w - 20 || e.x > box.width + 20) {
@@ -522,7 +530,7 @@
         } else f.el.dataset.frame = "sit";
       }
       f.x = f.boss ? Math.max(-fw, Math.min(box.width, f.x)) : Math.max(0, Math.min(maxX, f.x));
-      f.y = Math.max(0, Math.min(f.boss ? box.height - fh : maxY, f.y));
+      f.y = Math.max(f.vola ? 0 : terra(box, fh), Math.min(f.boss ? box.height - fh : maxY, f.y));
       draw(f);
     });
     requestAnimationFrame(loop);
@@ -535,7 +543,7 @@
     var dogs = fighters.filter(function (f) { return f.team === "cane"; });
     cats.forEach(function (c, i) {
       var d = dogs[i];
-      var y = (i + 0.5) * (box.height - H) / cats.length;
+      var y = terra(box) + (i + 0.5) * (box.height - H - terra(box)) / cats.length;
       var x = rand(0.15, 0.55) * box.width;
       c.x = x; c.y = y; c.dir = 1; c.el.dataset.frame = strega ? "ride" : "play";
       d.x = x + 46; d.y = y; d.dir = -1; d.el.dataset.frame = "play";
