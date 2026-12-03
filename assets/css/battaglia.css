@@ -257,3 +257,153 @@
     animation: none;
   }
 }
+
+/* ── Paesaggio in pixel art (assets/js/paesaggio.js) ───────── */
+.battaglia-arena-paesaggio {
+  background: var(--pz-prato);
+  --pz-cielo1: #6cb8f0; --pz-cielo2: #86c8f5; --pz-cielo3: #a3d8f8; --pz-cielo4: #c2e6fa;
+  --pz-sole: #ffd84a; --pz-alone: #ffeaa0; --pz-stella: transparent; --pz-luna-ombra: transparent;
+  --pz-nuvola: #ffffff; --pz-nuvola-ombra: #d6ebf7;
+  --pz-monti: #7aa6c9; --pz-monti-cima: #eef6fb; --pz-colline: #4f9a5a;
+  --pz-pino: #2e6b3c; --pz-pino-ombra: #24552f; --pz-tronco: #7a4a26; --pz-tronco-ombra: #5a3419;
+  --pz-prato: #79c257; --pz-prato-scuro: #5ea548; --pz-ciuffo: #5a9e3f; --pz-gambo: #4c8a35;
+  --pz-sentiero: #d9b27c; --pz-sentiero-bordo: #c19560; --pz-sassolino: #b08550;
+  --pz-tetto: #b8483a; --pz-tetto-ombra: #8c3329; --pz-camino: #7d6b62;
+  --pz-muro: #e9c48a; --pz-muro-ombra: #c99e63; --pz-cornice: #7a4a26; --pz-finestra: #9fd6f2;
+  --pz-porta: #8a5a32; --pz-maniglia: #ffd84a;
+  --pz-legno: #8a5a32; --pz-legno-chiaro: #b07a46;
+  --pz-riva: #5ea548; --pz-acqua: #4aa3dc; --pz-acqua-luce: #a8dcf6; --pz-ninfea: #3f8f3a; --pz-canna: #5c7d2e; --pz-canna-cima: #7a4a26;
+  --pz-terra: #9b6a3f; --pz-terra-scura: #7a4f2c; --pz-germoglio: #3f9b2e;
+  --pz-zucca: #f08a24; --pz-zucca-ombra: #c2621a;
+  --pz-fiore-giallo: #ffd84a; --pz-fiore-rosa: #f27aa6; --pz-fiore-blu: #7a8cf2; --pz-fiore-bianco: #ffffff;
+  --pz-sasso: #a6a39b; --pz-sasso-ombra: #7f7c75;
+  --pz-chioma: #3f8f3a; --pz-chioma-luce: #5fb34a; --pz-chioma-ombra: #2c6b2b;
+  --pz-neve: #f4f8fb; --pz-neve-ombra: #cfdde8;
+}
+
+/* A dicembre: tutto innevato */
+.battaglia-arena-paesaggio:has([data-stagione="natale"]) {
+  --pz-prato: #e8f0f6; --pz-prato-scuro: #d2e0ea; --pz-ciuffo: #c9d9e5; --pz-gambo: #c9d9e5;
+  --pz-colline: #dbe7f0; --pz-monti: #9fb8cc;
+  --pz-sentiero: #cfc2b0; --pz-sentiero-bordo: #b9aa96; --pz-sassolino: #b9aa96;
+  --pz-riva: #c9d9e5; --pz-acqua: #a9d4ee; --pz-acqua-luce: #e6f5fd;
+  --pz-terra: #b9aa96; --pz-terra-scura: #a0907b;
+  --pz-fiore-giallo: #c9d9e5; --pz-fiore-rosa: #c9d9e5; --pz-fiore-blu: #c9d9e5; --pz-fiore-bianco: #ffffff;
+  --pz-cielo1: #8fb6d6; --pz-cielo2: #a5c5df; --pz-cielo3: #bcd4e8; --pz-cielo4: #d3e3f0;
+}
+
+/* Tema scuro: è notte, con luna, stelle e finestre accese */
+@media (prefers-color-scheme: dark) {
+  .battaglia-arena-paesaggio {
+    --pz-cielo1: #0f1633; --pz-cielo2: #17214a; --pz-cielo3: #212d5c; --pz-cielo4: #2c3a6b;
+    --pz-sole: #f1edd8; --pz-alone: #3a4a7e; --pz-stella: #f1edd8; --pz-luna-ombra: #cfc9ad;
+    --pz-nuvola: #4a5788; --pz-nuvola-ombra: #3a4673;
+    --pz-monti: #2b3a62; --pz-monti-cima: #8a97bd; --pz-colline: #1f4a3a;
+    --pz-pino: #173a2a; --pz-pino-ombra: #112d20; --pz-tronco: #4a2f1c; --pz-tronco-ombra: #33200f;
+    --pz-prato: #2f5a3a; --pz-prato-scuro: #264d31; --pz-ciuffo: #244a2f; --pz-gambo: #234530;
+    --pz-sentiero: #6e5f4c; --pz-sentiero-bordo: #5c4f3f; --pz-sassolino: #54483a;
+    --pz-tetto: #6e2f2a; --pz-tetto-ombra: #52221e; --pz-camino: #4a4250;
+    --pz-muro: #8a7660; --pz-muro-ombra: #6b5a48; --pz-cornice: #4a2f1c; --pz-finestra: #ffcf5a;
+    --pz-porta: #553820; --pz-maniglia: #ffcf5a;
+    --pz-legno: #553820; --pz-legno-chiaro: #6e4a2c;
+    --pz-riva: #264d31; --pz-acqua: #1f3f73; --pz-acqua-luce: #6f86c4; --pz-ninfea: #24552f; --pz-canna: #33502a;
+    --pz-terra: #4f3825; --pz-terra-scura: #3d2b1b; --pz-germoglio: #2f6b2a;
+    --pz-fiore-giallo: #c9b34a; --pz-fiore-rosa: #a65a7a; --pz-fiore-blu: #5a66b0; --pz-fiore-bianco: #c9cbd6;
+    --pz-sasso: #5c5a63; --pz-sasso-ombra: #45434b;
+    --pz-chioma: #1f4a2a; --pz-chioma-luce: #2c5e35; --pz-chioma-ombra: #153820;
+    --pz-neve: #c9d3e6; --pz-neve-ombra: #9aa8c4;
+  }
+  .battaglia-arena-paesaggio:has([data-stagione="natale"]) {
+    --pz-prato: #aab6cc; --pz-prato-scuro: #98a5bd; --pz-ciuffo: #8f9cb6; --pz-gambo: #8f9cb6;
+    --pz-colline: #8f9cb6; --pz-monti: #4a5a85;
+    --pz-sentiero: #8a8090; --pz-sentiero-bordo: #766d7e; --pz-sassolino: #766d7e;
+    --pz-riva: #8f9cb6; --pz-acqua: #6f86b4; --pz-acqua-luce: #b9c8e6;
+    --pz-terra: #766d7e; --pz-terra-scura: #655d6d;
+    --pz-fiore-giallo: #8f9cb6; --pz-fiore-rosa: #8f9cb6; --pz-fiore-blu: #8f9cb6; --pz-fiore-bianco: #c9d3e6;
+  }
+}
+
+.battaglia-paesaggio {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.battaglia-paesaggio-svg {
+  display: block;
+}
+
+.pz-cielo1 { fill: var(--pz-cielo1); } .pz-cielo2 { fill: var(--pz-cielo2); }
+.pz-cielo3 { fill: var(--pz-cielo3); } .pz-cielo4 { fill: var(--pz-cielo4); }
+.pz-sole { fill: var(--pz-sole); } .pz-alone { fill: var(--pz-alone); opacity: 0.55; }
+.pz-stella { fill: var(--pz-stella); } .pz-luna-ombra { fill: var(--pz-luna-ombra); }
+.pz-nuvola { fill: var(--pz-nuvola); } .pz-nuvola-ombra { fill: var(--pz-nuvola-ombra); }
+.pz-monti { fill: var(--pz-monti); } .pz-monti-cima { fill: var(--pz-monti-cima); }
+.pz-colline { fill: var(--pz-colline); }
+.pz-pino { fill: var(--pz-pino); } .pz-pino-ombra { fill: var(--pz-pino-ombra); }
+.pz-tronco { fill: var(--pz-tronco); } .pz-tronco-ombra { fill: var(--pz-tronco-ombra); }
+.pz-prato { fill: var(--pz-prato); } .pz-prato-scuro { fill: var(--pz-prato-scuro); }
+.pz-ciuffo { fill: var(--pz-ciuffo); } .pz-gambo { fill: var(--pz-gambo); }
+.pz-sentiero { fill: var(--pz-sentiero); } .pz-sentiero-bordo { fill: var(--pz-sentiero-bordo); }
+.pz-sassolino { fill: var(--pz-sassolino); }
+.pz-tetto { fill: var(--pz-tetto); } .pz-tetto-ombra { fill: var(--pz-tetto-ombra); }
+.pz-camino { fill: var(--pz-camino); }
+.pz-muro { fill: var(--pz-muro); } .pz-muro-ombra { fill: var(--pz-muro-ombra); }
+.pz-cornice { fill: var(--pz-cornice); } .pz-finestra { fill: var(--pz-finestra); }
+.pz-porta { fill: var(--pz-porta); } .pz-maniglia { fill: var(--pz-maniglia); }
+.pz-legno { fill: var(--pz-legno); } .pz-legno-chiaro { fill: var(--pz-legno-chiaro); }
+.pz-riva { fill: var(--pz-riva); } .pz-acqua { fill: var(--pz-acqua); }
+.pz-acqua-luce { fill: var(--pz-acqua-luce); } .pz-ninfea { fill: var(--pz-ninfea); }
+.pz-canna { fill: var(--pz-canna); } .pz-canna-cima { fill: var(--pz-canna-cima); }
+.pz-terra { fill: var(--pz-terra); } .pz-terra-scura { fill: var(--pz-terra-scura); }
+.pz-germoglio { fill: var(--pz-germoglio); }
+.pz-zucca { fill: var(--pz-zucca); } .pz-zucca-ombra { fill: var(--pz-zucca-ombra); }
+.pz-fiore-giallo { fill: var(--pz-fiore-giallo); } .pz-fiore-rosa { fill: var(--pz-fiore-rosa); }
+.pz-fiore-blu { fill: var(--pz-fiore-blu); } .pz-fiore-bianco { fill: var(--pz-fiore-bianco); }
+.pz-sasso { fill: var(--pz-sasso); } .pz-sasso-ombra { fill: var(--pz-sasso-ombra); }
+.pz-chioma { fill: var(--pz-chioma); } .pz-chioma-luce { fill: var(--pz-chioma-luce); }
+.pz-chioma-ombra { fill: var(--pz-chioma-ombra); }
+.pz-neve { fill: var(--pz-neve); } .pz-neve-ombra { fill: var(--pz-neve-ombra); }
+
+/* stelle che brillano, solo di notte */
+.pz-stella-luce { animation: pz-brilla 2.4s steps(2) infinite; }
+@keyframes pz-brilla { 50% { opacity: 0.2; } }
+
+/* nuvole che attraversano il cielo */
+.battaglia-nuvola-cielo {
+  position: absolute;
+  left: 0;
+  animation: pz-nuvola 60s linear infinite;
+  will-change: transform;
+}
+.battaglia-nuvola-cielo svg { display: block; }
+@keyframes pz-nuvola {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(1180px); }
+}
+
+/* fiocchi di neve a dicembre */
+.battaglia-fiocchi {
+  position: absolute;
+  inset: -40px 0 0;
+  background-image:
+    radial-gradient(circle, #fff 0 1.5px, transparent 2px),
+    radial-gradient(circle, #fff 0 1px, transparent 1.5px);
+  background-size: 90px 90px, 55px 55px;
+  background-position: 0 0, 20px 30px;
+  opacity: 0.85;
+  animation: pz-neve 9s linear infinite;
+}
+@keyframes pz-neve {
+  to { background-position: 30px 90px, 0 85px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battaglia-nuvola-cielo,
+  .battaglia-fiocchi,
+  .pz-stella-luce {
+    animation: none;
+  }
+}
